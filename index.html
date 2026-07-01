@@ -1,0 +1,2289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+<title>Sentinel Labs — Protecting the Digital Future</title>
+<meta name="description" content="Sentinel Labs is a premium browser-based cybersecurity platform: encryption tools, threat intelligence, a cyber academy, and an AI security assistant — all running securely in your browser." />
+<meta name="robots" content="index, follow" />
+<meta property="og:title" content="Sentinel Labs — Protecting the Digital Future" />
+<meta property="og:description" content="Premium browser-based cybersecurity utilities, threat intelligence, and security education." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Sentinel Labs" />
+<meta name="twitter:description" content="Premium browser-based cybersecurity utilities, threat intelligence, and security education." />
+<meta name="theme-color" content="#050914" />
+<link rel="icon" type="image/png" href="logo-icon.png" />
+<link rel="apple-touch-icon" href="logo-icon.png" />
+
+<style>
+/* ============================= ROOT & THEME ============================= */
+:root{
+  --bg-0:#050810;
+  --bg-1:#070c18;
+  --bg-2:#0b1220;
+  --panel:rgba(18,28,48,0.55);
+  --panel-solid:#0d1526;
+  --border:rgba(120,160,220,0.14);
+  --border-strong:rgba(120,190,255,0.28);
+  --ink-0:#eef3fb;
+  --ink-1:#b7c4dd;
+  --ink-2:#7d8bab;
+  --silver:#c9d3e4;
+  --blue-deep:#0a1e46;
+  --blue-mid:#123a8c;
+  --electric:#2f7bff;
+  --cyan:#3ee0e8;
+  --accent-grad: linear-gradient(120deg,#2f7bff 0%, #3ee0e8 55%, #7ef2ff 100%);
+  --danger:#ff5470;
+  --warn:#ffb648;
+  --ok:#38e6a4;
+  --radius:16px;
+  --radius-sm:10px;
+  --shadow-glow: 0 0 40px rgba(63,140,255,0.18);
+  --font: -apple-system, "Segoe UI", "Inter", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SF Mono", "Consolas", "Menlo", monospace;
+  --transition: 240ms cubic-bezier(.2,.8,.2,1);
+}
+html.light{
+  --bg-0:#f4f7fc;
+  --bg-1:#eef2fa;
+  --bg-2:#e6ecf7;
+  --panel:rgba(255,255,255,0.7);
+  --panel-solid:#ffffff;
+  --border:rgba(30,60,120,0.12);
+  --border-strong:rgba(30,90,190,0.25);
+  --ink-0:#0b1220;
+  --ink-1:#3a4664;
+  --ink-2:#6b7994;
+  --silver:#42506b;
+  --shadow-glow: 0 0 40px rgba(47,123,255,0.10);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:var(--font);
+  background:
+    radial-gradient(circle at 15% 0%, rgba(47,123,255,0.10), transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(62,224,232,0.08), transparent 40%),
+    var(--bg-0);
+  color:var(--ink-0);
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  transition: background var(--transition), color var(--transition);
+}
+h1,h2,h3,h4{margin:0;letter-spacing:-0.01em;}
+p{margin:0;line-height:1.6;}
+a{color:inherit;text-decoration:none;}
+button{font-family:var(--font);}
+::selection{background:rgba(63,140,255,0.35);}
+::-webkit-scrollbar{width:10px;height:10px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--electric),var(--cyan));border-radius:8px;}
+.container{max-width:1280px;margin:0 auto;padding:0 24px;}
+.visually-hidden{position:absolute;left:-9999px;}
+.skip-link{position:absolute;top:-60px;left:12px;background:var(--electric);color:#fff;padding:10px 16px;border-radius:8px;z-index:10000;transition:top .2s;}
+.skip-link:focus{top:12px;}
+
+/* ============================= LOADER ============================= */
+#loader{
+  position:fixed;inset:0;z-index:9999;background:var(--bg-0);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:22px;
+  transition:opacity .6s ease, visibility .6s ease;
+}
+#loader.hide{opacity:0;visibility:hidden;pointer-events:none;}
+.loader-logo{width:88px;height:88px;object-fit:contain;filter:drop-shadow(0 0 26px rgba(63,150,255,0.55));animation:loaderFloat 2.4s ease-in-out infinite, loaderFade .9s ease both;}
+@keyframes loaderFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes loaderFade{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+.loader-bar{width:220px;height:3px;border-radius:4px;background:rgba(255,255,255,0.08);overflow:hidden;}
+.loader-bar span{display:block;height:100%;width:0%;background:var(--accent-grad);border-radius:4px;transition:width .25s ease;}
+.loader-text{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-2);}
+
+/* ============================= CURSOR / SCROLL PROGRESS ============================= */
+#cursorGlow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:2;
+  background:radial-gradient(circle, rgba(63,140,255,0.10), rgba(62,224,232,0.04) 45%, transparent 70%);
+  transform:translate(-50%,-50%);transition:opacity .3s;will-change:transform;display:none;}
+@media (min-width:900px){#cursorGlow{display:block;}}
+#scrollProgress{position:fixed;top:0;left:0;height:3px;background:var(--accent-grad);z-index:9000;width:0%;box-shadow:0 0 12px rgba(63,180,255,.6);}
+
+/* ============================= NAVBAR ============================= */
+header.nav{
+  position:sticky;top:0;z-index:800;
+  backdrop-filter:blur(18px) saturate(140%);
+  background:linear-gradient(to bottom, rgba(8,13,24,0.72), rgba(8,13,24,0.42));
+  border-bottom:1px solid var(--border);
+}
+html.light header.nav{background:linear-gradient(to bottom, rgba(255,255,255,0.82), rgba(255,255,255,0.55));}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 24px;max-width:1280px;margin:0 auto;}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.brand img{width:36px;height:36px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(63,150,255,.5));transition:filter .3s;}
+.brand:hover img{filter:drop-shadow(0 0 18px rgba(63,180,255,.85));}
+.brand-name{font-weight:700;font-size:16px;letter-spacing:.02em;}
+.brand-name b{color:var(--cyan);}
+.nav-links{display:none;gap:4px;align-items:center;}
+@media (min-width:1080px){.nav-links{display:flex;}}
+.nav-links a{padding:9px 13px;border-radius:8px;font-size:13.5px;color:var(--ink-1);transition:var(--transition);white-space:nowrap;}
+.nav-links a:hover, .nav-links a.active{color:var(--ink-0);background:rgba(120,170,255,0.08);}
+.nav-actions{display:flex;align-items:center;gap:8px;}
+.icon-btn{
+  width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--panel);
+  color:var(--ink-1);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition);
+}
+.icon-btn:hover{border-color:var(--border-strong);color:var(--ink-0);transform:translateY(-1px);box-shadow:var(--shadow-glow);}
+.menu-toggle{display:flex;}
+@media (min-width:1080px){.menu-toggle{display:none;}}
+#mobileMenu{position:fixed;inset:0 0 0 auto;width:min(340px,86vw);background:var(--panel-solid);border-left:1px solid var(--border);z-index:950;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding:20px;overflow-y:auto;}
+#mobileMenu.open{transform:translateX(0);}
+#mobileMenu a{display:block;padding:13px 8px;border-bottom:1px solid var(--border);color:var(--ink-1);font-size:15px;}
+#mobileOverlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:940;opacity:0;pointer-events:none;transition:opacity .3s;}
+#mobileOverlay.open{opacity:1;pointer-events:auto;}
+
+/* ============================= BUTTONS ============================= */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:11px;font-weight:600;font-size:14px;cursor:pointer;border:1px solid transparent;transition:var(--transition);}
+.btn-primary{background:var(--accent-grad);color:#03101f;box-shadow:0 8px 26px rgba(47,123,255,.35);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(47,123,255,.5);}
+.btn-ghost{background:var(--panel);border:1px solid var(--border);color:var(--ink-0);}
+.btn-ghost:hover{border-color:var(--border-strong);transform:translateY(-2px);}
+.btn-sm{padding:8px 14px;font-size:12.5px;border-radius:9px;}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important;}
+
+/* ============================= GLASS / PANEL ============================= */
+.glass{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);backdrop-filter:blur(16px) saturate(140%);}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:22px;transition:var(--transition);position:relative;overflow:hidden;}
+.card:hover{border-color:var(--border-strong);transform:translateY(-3px);box-shadow:var(--shadow-glow);}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(63,150,255,.06),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none;}
+.card:hover::before{opacity:1;}
+
+/* ============================= SECTIONS ============================= */
+section{padding:96px 0;position:relative;}
+.section-tag{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);font-weight:700;margin-bottom:14px;}
+.section-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);}
+.section-head{max-width:680px;margin-bottom:48px;}
+.section-head h2{font-size:clamp(28px,4vw,42px);font-weight:700;}
+.section-head p{color:var(--ink-1);margin-top:12px;font-size:16px;}
+.grid{display:grid;gap:18px;}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));}
+.grid-4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
+
+/* ============================= HERO ============================= */
+#hero{padding-top:64px;min-height:92vh;display:flex;align-items:center;overflow:hidden;}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.55;}
+.hero-grid-overlay{position:absolute;inset:0;background-image:linear-gradient(rgba(63,140,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(63,140,255,0.05) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 80% 60% at 50% 20%, black, transparent 75%);z-index:0;}
+.hero-inner{position:relative;z-index:2;text-align:center;width:100%;padding:40px 24px;}
+.hero-logo{width:128px;height:128px;object-fit:contain;margin:0 auto 26px;filter:drop-shadow(0 0 34px rgba(63,160,255,.55));animation:heroFloat 5s ease-in-out infinite;}
+@keyframes heroFloat{0%,100%{transform:translateY(0) }50%{transform:translateY(-14px)}}
+.hero-eyebrow{display:inline-flex;gap:8px;align-items:center;padding:7px 16px;border-radius:100px;border:1px solid var(--border-strong);background:var(--panel);font-size:12.5px;color:var(--ink-1);margin-bottom:22px;letter-spacing:.03em;}
+.hero-eyebrow b{color:var(--cyan);}
+h1.hero-title{font-size:clamp(38px,6.4vw,74px);font-weight:800;line-height:1.06;letter-spacing:-0.02em;max-width:900px;margin:0 auto;}
+h1.hero-title span{background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero-sub{max-width:600px;margin:22px auto 0;color:var(--ink-1);font-size:17px;}
+.hero-ctas{display:flex;gap:14px;justify-content:center;margin-top:34px;flex-wrap:wrap;}
+.hero-stats{display:flex;gap:36px;justify-content:center;margin-top:64px;flex-wrap:wrap;}
+.hero-stat b{display:block;font-size:30px;font-weight:800;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero-stat span{font-size:12.5px;color:var(--ink-2);letter-spacing:.05em;text-transform:uppercase;}
+.hero-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:980px;margin:56px auto 0;}
+
+/* ============================= DASHBOARD ============================= */
+.dash-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px;}
+.clock-box{text-align:right;}
+.clock-time{font-family:var(--font-mono);font-size:34px;font-weight:700;color:var(--cyan);letter-spacing:.02em;}
+.clock-date{color:var(--ink-2);font-size:13px;margin-top:2px;}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);display:inline-block;margin-right:6px;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.metric-row{display:flex;align-items:baseline;gap:10px;}
+.metric-row b{font-size:28px;font-weight:800;}
+.progress-bar{height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:10px;}
+.progress-bar span{display:block;height:100%;background:var(--accent-grad);border-radius:6px;}
+.activity-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);font-size:13.5px;}
+.activity-item:last-child{border-bottom:none;}
+.activity-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0;}
+.quick-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.quick-actions button{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--ink-0);cursor:pointer;transition:var(--transition);text-align:left;}
+.quick-actions button:hover{border-color:var(--border-strong);background:rgba(63,140,255,.08);transform:translateY(-2px);}
+
+/* ============================= TOOLS GRID ============================= */
+.tool-card{cursor:pointer;}
+.tool-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(63,140,255,.18),rgba(62,224,232,.10));margin-bottom:14px;color:var(--cyan);}
+.tool-card h3{font-size:15.5px;font-weight:650;margin-bottom:6px;}
+.tool-card p{font-size:13px;color:var(--ink-2);}
+.tool-cat-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
+.tool-cat-tabs button{padding:8px 16px;border-radius:100px;border:1px solid var(--border);background:transparent;color:var(--ink-1);font-size:13px;cursor:pointer;transition:var(--transition);}
+.tool-cat-tabs button.active,.tool-cat-tabs button:hover{background:var(--panel);border-color:var(--border-strong);color:var(--ink-0);}
+
+/* ============================= MODAL / DRAWER ============================= */
+#modalOverlay{position:fixed;inset:0;background:rgba(3,6,14,.68);backdrop-filter:blur(4px);z-index:2000;opacity:0;pointer-events:none;transition:opacity .25s;}
+#modalOverlay.open{opacity:1;pointer-events:auto;}
+.modal-panel{position:fixed;top:50%;left:50%;transform:translate(-50%,-46%) scale(.96);width:min(640px,92vw);max-height:86vh;overflow-y:auto;background:var(--panel-solid);border:1px solid var(--border-strong);border-radius:20px;z-index:2001;opacity:0;pointer-events:none;transition:all .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 80px rgba(0,0,0,.5);}
+.modal-panel.open{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto;}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--panel-solid);z-index:2;}
+.modal-head h3{font-size:17px;display:flex;gap:10px;align-items:center;}
+.modal-body{padding:24px;}
+.modal-close{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.06);border:none;color:var(--ink-1);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;}
+.modal-close:hover{background:rgba(255,90,110,.16);color:var(--danger);}
+
+/* ============================= FORM ELEMENTS ============================= */
+label.field-label{display:block;font-size:12.5px;color:var(--ink-2);margin-bottom:6px;letter-spacing:.02em;}
+input[type=text],input[type=email],input[type=number],input[type=password],input[type=search],textarea,select{
+  width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--ink-0);font-family:var(--font);font-size:14px;transition:var(--transition);
+}
+html.light input,html.light textarea,html.light select{background:rgba(0,0,0,.02);}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--electric);box-shadow:0 0 0 3px rgba(63,140,255,.18);}
+textarea{resize:vertical;min-height:100px;}
+.field{margin-bottom:16px;}
+.output-box{background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:10px;padding:14px;font-family:var(--font-mono);font-size:13px;word-break:break-all;white-space:pre-wrap;color:var(--cyan);min-height:20px;position:relative;}
+html.light .output-box{background:rgba(0,0,0,.04);color:#0a5b8f;}
+.copy-btn{position:absolute;top:8px;right:8px;font-size:11px;}
+.range-row{display:flex;align-items:center;gap:12px;}
+input[type=range]{flex:1;accent-color:var(--electric);}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;}
+.chip{display:flex;align-items:center;gap:6px;font-size:12.5px;padding:6px 10px;border-radius:100px;border:1px solid var(--border);cursor:pointer;user-select:none;}
+.chip input{margin:0;}
+.strength-meter{height:8px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:10px;}
+.strength-meter span{display:block;height:100%;border-radius:6px;transition:width .3s,background .3s;}
+.kv-table{width:100%;border-collapse:collapse;font-size:13px;}
+.kv-table tr{border-bottom:1px solid var(--border);}
+.kv-table td{padding:8px 6px;}
+.kv-table td:first-child{color:var(--ink-2);width:40%;}
+.tag{font-size:11px;padding:3px 9px;border-radius:100px;background:rgba(63,140,255,.14);color:var(--cyan);font-weight:600;}
+.tag.warn{background:rgba(255,182,72,.16);color:var(--warn);}
+.tag.danger{background:rgba(255,84,112,.16);color:var(--danger);}
+.tag.ok{background:rgba(56,230,164,.16);color:var(--ok);}
+.hint{font-size:12px;color:var(--ink-2);margin-top:8px;}
+.error-msg{color:var(--danger);font-size:12.5px;margin-top:6px;}
+.success-msg{color:var(--ok);font-size:12.5px;margin-top:6px;}
+.loading-spinner{width:16px;height:16px;border-radius:50%;border:2px solid rgba(63,140,255,.25);border-top-color:var(--electric);animation:spin .7s linear infinite;display:inline-block;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ============================= AI CHAT ============================= */
+.chat-window{height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:6px;}
+.msg{max-width:82%;padding:12px 16px;border-radius:14px;font-size:14px;line-height:1.55;}
+.msg.bot{align-self:flex-start;background:rgba(63,140,255,.10);border:1px solid var(--border);border-bottom-left-radius:4px;}
+.msg.user{align-self:flex-end;background:var(--accent-grad);color:#03101f;border-bottom-right-radius:4px;font-weight:500;}
+.chat-suggestions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;}
+.chat-input-row{display:flex;gap:10px;margin-top:14px;}
+
+/* ============================= ACADEMY ============================= */
+.level-pill{display:inline-flex;padding:5px 12px;border-radius:100px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;}
+.level-pill.beginner{background:rgba(56,230,164,.15);color:var(--ok);}
+.level-pill.intermediate{background:rgba(255,182,72,.15);color:var(--warn);}
+.level-pill.advanced{background:rgba(255,84,112,.15);color:var(--danger);}
+.quiz-option{display:block;width:100%;text-align:left;padding:13px 16px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.02);color:var(--ink-0);margin-bottom:10px;cursor:pointer;transition:var(--transition);font-size:14px;}
+.quiz-option:hover{border-color:var(--border-strong);}
+.quiz-option.correct{border-color:var(--ok);background:rgba(56,230,164,.1);}
+.quiz-option.incorrect{border-color:var(--danger);background:rgba(255,84,112,.1);}
+.badge-item{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:14px;border:1px solid var(--border);text-align:center;}
+.badge-item.locked{opacity:.35;}
+.badge-icon{width:46px;height:46px;border-radius:50%;background:var(--accent-grad);display:flex;align-items:center;justify-content:center;color:#03101f;font-size:20px;font-weight:800;}
+
+/* ============================= FOOTER ============================= */
+footer{border-top:1px solid var(--border);padding:64px 0 28px;margin-top:60px;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;}
+@media (max-width:800px){.footer-grid{grid-template-columns:1fr 1fr;}}
+.footer-grid h4{font-size:13px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;}
+.footer-grid a{display:block;padding:6px 0;color:var(--ink-1);font-size:14px;}
+.footer-grid a:hover{color:var(--cyan);}
+.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:28px;margin-top:28px;border-top:1px solid var(--border);color:var(--ink-2);font-size:13px;}
+.social-row{display:flex;gap:10px;margin-top:14px;}
+
+/* ============================= BACK TO TOP / CMD PALETTE ============================= */
+#backToTop{position:fixed;bottom:26px;right:26px;width:48px;height:48px;border-radius:14px;z-index:500;opacity:0;pointer-events:none;transition:var(--transition);}
+#backToTop.show{opacity:1;pointer-events:auto;}
+#cmdPalette{position:fixed;top:14%;left:50%;transform:translateX(-50%);width:min(560px,90vw);z-index:3000;opacity:0;pointer-events:none;transition:.2s;}
+#cmdPalette.open{opacity:1;pointer-events:auto;}
+#cmdOverlay{position:fixed;inset:0;background:rgba(3,6,14,.6);z-index:2999;opacity:0;pointer-events:none;transition:.2s;}
+#cmdOverlay.open{opacity:1;pointer-events:auto;}
+.cmd-result{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:10px;cursor:pointer;font-size:14px;}
+.cmd-result:hover,.cmd-result.sel{background:rgba(63,140,255,.12);}
+.kbd{font-family:var(--font-mono);font-size:11px;padding:2px 7px;border-radius:5px;background:rgba(255,255,255,.08);border:1px solid var(--border);}
+
+/* ============================= MISC ============================= */
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+.fade-up.in{opacity:1;transform:translateY(0);}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--panel-solid);border:1px solid var(--border-strong);padding:14px 22px;border-radius:12px;z-index:4000;opacity:0;pointer-events:none;transition:.3s;display:flex;gap:10px;align-items:center;box-shadow:0 10px 40px rgba(0,0,0,.4);}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.divider{height:1px;background:var(--border);margin:20px 0;}
+@media print{
+  header.nav,footer,#backToTop,#cmdPalette,#cmdOverlay,#loader,#cursorGlow,#scrollProgress,.no-print{display:none!important;}
+}
+.center-text{text-align:center;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+@media (max-width:820px){.two-col{grid-template-columns:1fr;}}
+.pulse-ring{position:relative;}
+.pulse-ring::after{content:"";position:absolute;inset:-4px;border-radius:inherit;border:1px solid var(--cyan);opacity:0;animation:ringPulse 2.4s infinite;}
+@keyframes ringPulse{0%{opacity:.6;transform:scale(1);}100%{opacity:0;transform:scale(1.12);}}
+.search-highlight{background:rgba(62,224,232,.28);border-radius:3px;}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- LOADER -->
+<div id="loader" aria-hidden="true">
+  <img src="logo-icon.png" class="loader-logo" alt="" />
+  <div class="loader-bar"><span id="loaderBar"></span></div>
+  <div class="loader-text">Initializing Secure Session…</div>
+</div>
+
+<div id="cursorGlow"></div>
+<div id="scrollProgress"></div>
+
+<!-- COMMAND PALETTE -->
+<div id="cmdOverlay"></div>
+<div id="cmdPalette" class="glass" role="dialog" aria-label="Command palette">
+  <div style="padding:16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    <input type="text" id="cmdInput" placeholder="Search tools, pages, actions…" style="border:none;background:transparent;padding:6px 0;" autocomplete="off" />
+    <span class="kbd">Esc</span>
+  </div>
+  <div id="cmdResults" style="max-height:360px;overflow-y:auto;padding:8px;"></div>
+</div>
+
+<!-- MOBILE MENU -->
+<div id="mobileOverlay"></div>
+<nav id="mobileMenu" aria-label="Mobile navigation">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+    <div class="brand"><img src="logo-icon.png" alt="" /><span class="brand-name">Sentinel <b>Labs</b></span></div>
+    <button class="icon-btn" id="closeMobileMenu" aria-label="Close menu">✕</button>
+  </div>
+  <a href="#hero" data-close>Home</a>
+  <a href="#products" data-close>Products</a>
+  <a href="#tools" data-close>Tools</a>
+  <a href="#academy" data-close>Academy</a>
+  <a href="#threat-intel" data-close>Threat Intelligence</a>
+  <a href="#news" data-close>News</a>
+  <a href="#about" data-close>About</a>
+  <a href="#contact" data-close>Contact</a>
+  <a href="#support" data-close>Support</a>
+</nav>
+
+<!-- NAVBAR -->
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand" id="brandHome"><img src="logo-icon.png" alt="Sentinel Labs logo" /><span class="brand-name">Sentinel <b>Labs</b></span></div>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#hero">Home</a>
+      <a href="#products">Products</a>
+      <a href="#tools">Tools</a>
+      <a href="#academy">Academy</a>
+      <a href="#threat-intel">Threat Intel</a>
+      <a href="#news">News</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#support">Support</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="openSearch" aria-label="Search (Ctrl+K)" title="Search (Ctrl+K)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </button>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+        <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+      <button class="icon-btn menu-toggle" id="openMobileMenu" aria-label="Open menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============================= HERO ============================= -->
+<section id="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-inner">
+    <img src="logo-full.png" class="hero-logo" alt="Sentinel Labs shield logo" />
+    <div class="hero-eyebrow"><span class="status-dot"></span> Live in your browser — <b>zero data leaves your device</b></div>
+    <h1 class="hero-title">Protecting the <span>Digital Future</span>, one session at a time.</h1>
+    <p class="hero-sub">Sentinel Labs is a premium suite of browser-based cybersecurity utilities, live threat intelligence, and hands-on security education — built for professionals who take digital trust seriously.</p>
+    <div class="hero-ctas">
+      <button class="btn btn-primary" data-scroll="#tools">Launch Toolkit</button>
+      <button class="btn btn-ghost" data-scroll="#academy">Explore Academy</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><b id="statTools">28+</b><span>Security Tools</span></div>
+      <div class="hero-stat"><b>100%</b><span>Client-Side</span></div>
+      <div class="hero-stat"><b>0</b><span>Data Collected</span></div>
+      <div class="hero-stat"><b id="statLessons">18</b><span>Academy Lessons</span></div>
+    </div>
+    <div class="hero-cards">
+      <div class="glass" style="padding:18px;text-align:left;">
+        <div class="tool-icon">🛡️</div><h3 style="font-size:14px;margin-bottom:4px;">Defensive by Design</h3><p style="font-size:12.5px;color:var(--ink-2);">Ethical, educational, zero offensive tooling.</p>
+      </div>
+      <div class="glass" style="padding:18px;text-align:left;">
+        <div class="tool-icon">⚡</div><h3 style="font-size:14px;margin-bottom:4px;">Instant Utilities</h3><p style="font-size:12.5px;color:var(--ink-2);">Hashing, encoding, and generators — no install.</p>
+      </div>
+      <div class="glass" style="padding:18px;text-align:left;">
+        <div class="tool-icon">🌐</div><h3 style="font-size:14px;margin-bottom:4px;">Live Intelligence</h3><p style="font-size:12.5px;color:var(--ink-2);">Real-time network + threat lookups.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= DASHBOARD ============================= -->
+<section id="dashboard">
+  <div class="container">
+    <div class="section-tag">Security Overview</div>
+    <div class="dash-top">
+      <div class="section-head" style="margin-bottom:0;">
+        <h2>Your Sentinel Dashboard</h2>
+        <p>A live snapshot of your session, saved locally on this device only.</p>
+      </div>
+      <div class="clock-box">
+        <div class="clock-time" id="digitalClockMain">--:--:--</div>
+        <div class="clock-date" id="dateMain">Loading date…</div>
+      </div>
+    </div>
+    <div class="grid grid-3" style="grid-template-columns:1.1fr 1fr 1fr;">
+      <div class="card fade-up">
+        <h3 style="margin-bottom:14px;">Live Status</h3>
+        <div class="metric-row"><span class="status-dot"></span><b>All Systems Operational</b></div>
+        <div class="divider"></div>
+        <table class="kv-table">
+          <tr><td>Crypto Engine (WebCrypto)</td><td id="statCrypto">Checking…</td></tr>
+          <tr><td>Local Storage</td><td id="statStorage">Checking…</td></tr>
+          <tr><td>Network Connectivity</td><td id="statNetwork">Checking…</td></tr>
+          <tr><td>Secure Context (HTTPS)</td><td id="statHttps">Checking…</td></tr>
+        </table>
+      </div>
+      <div class="card fade-up">
+        <h3 style="margin-bottom:14px;">Recent Activity</h3>
+        <div id="activityFeed"><p class="hint">No activity yet — try a tool below.</p></div>
+      </div>
+      <div class="card fade-up">
+        <h3 style="margin-bottom:14px;">Quick Actions</h3>
+        <div class="quick-actions">
+          <button data-open-tool="password-gen"><span>🔑</span><b style="font-size:12.5px;">Password Gen</b></button>
+          <button data-open-tool="sha256"><span>#️⃣</span><b style="font-size:12.5px;">SHA-256</b></button>
+          <button data-open-tool="ip-info"><span>🌍</span><b style="font-size:12.5px;">My IP</b></button>
+          <button data-open-tool="notes"><span>📝</span><b style="font-size:12.5px;">Notes</b></button>
+        </div>
+      </div>
+    </div>
+    <div class="grid grid-3" style="grid-template-columns:1fr 1fr 1fr;margin-top:18px;">
+      <div class="card fade-up">
+        <h3 style="margin-bottom:14px;">Favorite Tools</h3>
+        <div id="favoritesList"><p class="hint">Star a tool to pin it here.</p></div>
+      </div>
+      <div class="card fade-up">
+        <h3 style="margin-bottom:14px;">Recent Searches</h3>
+        <div id="recentSearches"><p class="hint">Your recent lookups appear here.</p></div>
+      </div>
+      <div class="card fade-up">
+        <h3 style="margin-bottom:14px;">Saved Results</h3>
+        <div id="savedResults"><p class="hint">Exported tool results are listed here.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= PRODUCTS ============================= -->
+<section id="products">
+  <div class="container">
+    <div class="section-tag">Platform</div>
+    <div class="section-head"><h2>One platform, four pillars</h2><p>Everything Sentinel Labs offers is built around a simple idea: professional-grade security capability, delivered entirely in your browser.</p></div>
+    <div class="grid grid-4">
+      <div class="card fade-up"><div class="tool-icon">🧰</div><h3>Sentinel Toolkit</h3><p>28+ working utilities — hashing, encoding, generators, and inspectors.</p></div>
+      <div class="card fade-up"><div class="tool-icon">🛰️</div><h3>Threat Intelligence</h3><p>Live network lookups, curated security news, and research bookmarks.</p></div>
+      <div class="card fade-up"><div class="tool-icon">🎓</div><h3>Cyber Academy</h3><p>Structured lessons, quizzes, achievements, and printable certificates.</p></div>
+      <div class="card fade-up"><div class="tool-icon">🤖</div><h3>Sentinel AI</h3><p>An on-device security assistant for guidance on passwords and threats.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= TOOLS ============================= -->
+<section id="tools">
+  <div class="container">
+    <div class="section-tag">Toolkit</div>
+    <div class="section-head"><h2>Browser-Native Security Tools</h2><p>Every tool below runs fully client-side using native Web Crypto, Storage, and Canvas APIs. Nothing you type ever leaves this page.</p></div>
+    <div class="tool-cat-tabs" id="toolCatTabs" role="tablist">
+      <button class="active" data-cat="all">All Tools</button>
+      <button data-cat="crypto">Encryption &amp; Hashing</button>
+      <button data-cat="generators">Generators</button>
+      <button data-cat="inspectors">Device &amp; Browser</button>
+      <button data-cat="utilities">Utilities</button>
+    </div>
+    <div class="grid grid-4" id="toolsGrid"></div>
+  </div>
+</section>
+
+<!-- ============================= API TOOLS ============================= -->
+<section id="intel-tools">
+  <div class="container">
+    <div class="section-tag">Live Intelligence</div>
+    <div class="section-head"><h2>Network &amp; Domain Intelligence</h2><p>These tools query public, CORS-enabled internet services in real time. Results depend on third-party availability, and are never fabricated — if a service is unreachable, we say so.</p></div>
+    <div class="grid grid-4" id="apiToolsGrid"></div>
+  </div>
+</section>
+
+<!-- ============================= AI ASSISTANT ============================= -->
+<section id="ai">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <div class="section-tag">Sentinel AI</div>
+        <h2 style="font-size:clamp(26px,3.6vw,38px);margin-bottom:16px;">Your on-device security assistant</h2>
+        <p style="color:var(--ink-1);margin-bottom:20px;">Sentinel AI runs a curated cybersecurity knowledge engine directly in your browser — no server round-trip. Ask about passwords, phishing, VPNs, encryption, or safe coding practices.</p>
+        <div class="chat-suggestions" id="chatSuggestions"></div>
+      </div>
+      <div class="card">
+        <div class="chat-window" id="chatWindow"></div>
+        <div class="chat-input-row">
+          <input type="text" id="chatInput" placeholder="Ask Sentinel AI a security question…" autocomplete="off" />
+          <button class="btn btn-primary btn-sm" id="chatSend">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= ACADEMY ============================= -->
+<section id="academy">
+  <div class="container">
+    <div class="section-tag">Cyber Academy</div>
+    <div class="section-head"><h2>Learn to defend, not attack</h2><p>Beginner to advanced lessons, scored quizzes, achievements, and a printable certificate of completion.</p></div>
+    <div class="grid grid-4" style="margin-bottom:32px;">
+      <div class="card center-text"><b id="academyProgressPct" style="font-size:28px;">0%</b><p class="hint">Course Progress</p><div class="progress-bar"><span id="academyProgressBar" style="width:0%"></span></div></div>
+      <div class="card center-text"><b id="academyQuizScore" style="font-size:28px;">0</b><p class="hint">Quiz Points</p></div>
+      <div class="card center-text"><b id="academyBadgeCount" style="font-size:28px;">0/6</b><p class="hint">Achievements Unlocked</p></div>
+      <div class="card center-text"><button class="btn btn-ghost btn-sm" id="viewCertBtn">View Certificate</button><p class="hint" style="margin-top:8px;">Unlocks at 100%</p></div>
+    </div>
+    <div class="tool-cat-tabs">
+      <button class="active" data-lvl="beginner">Beginner</button>
+      <button data-lvl="intermediate">Intermediate</button>
+      <button data-lvl="advanced">Advanced</button>
+      <button data-lvl="glossary">Glossary</button>
+      <button data-lvl="achievements">Achievements</button>
+    </div>
+    <div id="academyContent"></div>
+  </div>
+</section>
+
+<!-- ============================= THREAT INTEL ============================= -->
+<section id="threat-intel">
+  <div class="container">
+    <div class="section-tag">Threat Intelligence</div>
+    <div class="section-head"><h2>Stay ahead of emerging threats</h2><p>Curated advisories, security research, and bookmarking — searchable and filterable.</p></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
+      <input type="search" id="threatSearch" placeholder="Search threats and articles…" style="max-width:320px;" />
+      <div class="tool-cat-tabs" id="threatCatTabs" style="margin:0;">
+        <button class="active" data-tcat="all">All</button>
+        <button data-tcat="alert">Alerts</button>
+        <button data-tcat="article">Articles</button>
+        <button data-tcat="research">Research</button>
+        <button data-tcat="bookmarked">Bookmarked</button>
+      </div>
+    </div>
+    <div class="grid grid-3" id="threatGrid"></div>
+  </div>
+</section>
+
+<!-- ============================= NEWS ============================= -->
+<section id="news">
+  <div class="container">
+    <div class="section-tag">Cyber News</div>
+    <div class="section-head" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
+      <div><h2>Live Security Headlines</h2><p>Fetched live from public security news feeds.</p></div>
+      <button class="btn btn-ghost btn-sm" id="refreshNews">Refresh Feed</button>
+    </div>
+    <div class="grid grid-3" id="newsGrid"><p class="hint">Loading latest headlines…</p></div>
+  </div>
+</section>
+
+<!-- ============================= ABOUT ============================= -->
+<section id="about">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <div class="section-tag">About Sentinel Labs</div>
+        <h2 style="font-size:clamp(26px,3.6vw,38px);margin-bottom:16px;">Security tools should be trustworthy by construction.</h2>
+        <p style="color:var(--ink-1);margin-bottom:14px;">Sentinel Labs was built on a simple premise: the best way to earn trust in security software is to remove the need for trust entirely. Every utility here runs locally in your browser — no accounts, no servers, no telemetry.</p>
+        <p style="color:var(--ink-1);">We promote strictly ethical, defensive cybersecurity. You will not find password crackers, malware builders, or intrusion tools on this platform — only education, awareness, and protective utilities.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card"><h3>Mission</h3><p style="color:var(--ink-2);font-size:14px;margin-top:8px;">Deliver professional browser-based cybersecurity utilities, education, and modern security tools while promoting ethical cybersecurity.</p></div>
+        <div class="card"><h3>Principles</h3><p style="color:var(--ink-2);font-size:14px;margin-top:8px;">Privacy-first. Defensive-only. Transparent about what does and doesn't work without a backend.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= CONTACT ============================= -->
+<section id="contact">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <div class="section-tag">Get in Touch</div>
+        <h2 style="font-size:clamp(26px,3.6vw,38px);margin-bottom:16px;">Talk to the Sentinel team</h2>
+        <p style="color:var(--ink-1);margin-bottom:24px;">Reach out for partnerships, security research, or platform feedback. The form opens a pre-filled email in your mail client — nothing is transmitted through a third-party server.</p>
+        <div class="card" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">
+          <div><div class="hint" style="margin:0;">Email</div><b id="contactEmail">contact@sentinellabs.dev</b></div>
+          <button class="btn btn-ghost btn-sm copy-trigger" data-copy="contact@sentinellabs.dev">Copy</button>
+        </div>
+        <div class="social-row">
+          <a class="icon-btn" href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
+          <a class="icon-btn" href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+          <a class="icon-btn" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+        </div>
+      </div>
+      <form class="card" id="contactForm" novalidate>
+        <div class="field"><label class="field-label" for="cName">Full Name</label><input type="text" id="cName" required /><div class="error-msg" id="err-cName"></div></div>
+        <div class="field"><label class="field-label" for="cEmail">Email Address</label><input type="email" id="cEmail" required /><div class="error-msg" id="err-cEmail"></div></div>
+        <div class="field"><label class="field-label" for="cSubject">Subject</label><input type="text" id="cSubject" required /><div class="error-msg" id="err-cSubject"></div></div>
+        <div class="field"><label class="field-label" for="cMessage">Message</label><textarea id="cMessage" required></textarea><div class="error-msg" id="err-cMessage"></div></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send Message</button>
+        <div id="contactSuccess" style="display:none;text-align:center;margin-top:14px;color:var(--ok);font-weight:600;">✓ Opening your email client…</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= SUPPORT ============================= -->
+<section id="support">
+  <div class="container">
+    <div class="section-tag">Support</div>
+    <div class="section-head"><h2>Frequently Asked Questions</h2></div>
+    <div class="grid grid-2" id="faqGrid"></div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand"><img src="logo-icon.png" alt="" /><span class="brand-name">Sentinel <b>Labs</b></span></div>
+        <p style="color:var(--ink-2);font-size:13.5px;margin-top:14px;max-width:280px;">Protecting the Digital Future — premium browser-based cybersecurity tools, intelligence, and education.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <a href="#tools">Tools</a><a href="#academy">Academy</a><a href="#threat-intel">Threat Intel</a><a href="#news">News</a><a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h4>Products</h4>
+        <a href="#tools">Sentinel Toolkit</a><a href="#threat-intel">Threat Intelligence</a><a href="#academy">Cyber Academy</a><a href="#ai">Sentinel AI</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#" data-modal="privacy">Privacy Policy</a><a href="#" data-modal="terms">Terms of Service</a><a href="#" data-modal="docs">Documentation</a><a href="#" data-modal="status">Status</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span id="copyrightLine">© 2026 Sentinel Labs. All rights reserved.</span>
+      <span>Built for defenders, not attackers.</span>
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop" class="icon-btn glass" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
+
+<!-- GENERIC MODAL -->
+<div id="modalOverlay"></div>
+<div id="modalPanel" class="modal-panel" role="dialog" aria-modal="true">
+  <div class="modal-head"><h3 id="modalTitle">Tool</h3><button class="modal-close" id="modalCloseBtn" aria-label="Close">✕</button></div>
+  <div class="modal-body" id="modalBody"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   UTILITIES
+============================================================ */
+const $ = (s,ctx)=> (ctx||document).querySelector(s);
+const $$ = (s,ctx)=> Array.from((ctx||document).querySelectorAll(s));
+const store = {
+  get(k,fallback){ try{ const v = localStorage.getItem('sentinel:'+k); return v===null?fallback:JSON.parse(v); }catch(e){ return fallback; } },
+  set(k,v){ try{ localStorage.setItem('sentinel:'+k, JSON.stringify(v)); }catch(e){} }
+};
+function toast(msg, ok){
+  const t = $('#toast');
+  t.innerHTML = (ok===false?'⚠️ ':'✓ ') + msg;
+  t.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function copyText(text){
+  navigator.clipboard.writeText(text).then(()=>toast('Copied to clipboard')).catch(()=>toast('Copy failed — select manually', false));
+}
+function downloadText(filename, content, mime){
+  const blob = new Blob([content], {type: mime||'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; document.body.appendChild(a); a.click();
+  document.body.removeChild(a); URL.revokeObjectURL(url);
+}
+function logActivity(text, kind){
+  const list = store.get('activity', []);
+  list.unshift({text, kind: kind||'ok', time: Date.now()});
+  store.set('activity', list.slice(0,12));
+  renderActivity();
+}
+function saveResult(label, content){
+  const list = store.get('savedResults', []);
+  list.unshift({label, content, time: Date.now()});
+  store.set('savedResults', list.slice(0,20));
+  renderSavedResults();
+  toast('Result saved to Dashboard');
+}
+function addRecentSearch(text){
+  const list = store.get('recentSearches', []);
+  list.unshift({text, time: Date.now()});
+  store.set('recentSearches', [...new Map(list.map(i=>[i.text,i])).values()].slice(0,8));
+  renderRecentSearches();
+}
+
+/* ============================================================
+   LOADER
+============================================================ */
+window.addEventListener('DOMContentLoaded', ()=>{
+  let p = 0;
+  const bar = $('#loaderBar');
+  const iv = setInterval(()=>{
+    p += Math.random()*22;
+    if(p>=100){ p=100; clearInterval(iv); }
+    bar.style.width = p+'%';
+  }, 120);
+});
+function hideLoader(){
+  setTimeout(()=>{ $('#loader').classList.add('hide'); }, 500);
+}
+if(document.readyState === 'complete'){
+  hideLoader();
+} else {
+  window.addEventListener('load', hideLoader);
+}
+
+/* ============================================================
+   THEME
+============================================================ */
+function applyTheme(mode){
+  document.documentElement.classList.toggle('light', mode==='light');
+  store.set('theme', mode);
+  $('#themeIcon').innerHTML = mode==='light'
+    ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+    : '<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>';
+}
+applyTheme(store.get('theme', (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark'));
+$('#themeToggle').addEventListener('click', ()=>{
+  applyTheme(document.documentElement.classList.contains('light') ? 'dark' : 'light');
+});
+
+/* ============================================================
+   CURSOR GLOW / SCROLL PROGRESS / BACK TO TOP
+============================================================ */
+document.addEventListener('mousemove', e=>{
+  const g = $('#cursorGlow');
+  g.style.left = e.clientX+'px'; g.style.top = e.clientY+'px';
+});
+window.addEventListener('scroll', ()=>{
+  const h = document.documentElement;
+  const pct = (h.scrollTop)/(h.scrollHeight - h.clientHeight) * 100;
+  $('#scrollProgress').style.width = (pct||0)+'%';
+  $('#backToTop').classList.toggle('show', h.scrollTop > 500);
+}, {passive:true});
+$('#backToTop').addEventListener('click', ()=> window.scrollTo({top:0,behavior:'smooth'}));
+
+/* ============================================================
+   NAV / MOBILE MENU / SMOOTH SCROLL
+============================================================ */
+$$('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', e=>{
+    const id = a.getAttribute('href');
+    if(id.length>1 && $(id)){
+      e.preventDefault();
+      $(id).scrollIntoView({behavior:'smooth', block:'start'});
+      if(a.hasAttribute('data-close')) closeMobileMenu();
+    }
+  });
+});
+$$('[data-scroll]').forEach(b=> b.addEventListener('click', ()=> $(b.dataset.scroll).scrollIntoView({behavior:'smooth'}) ));
+$('#brandHome').addEventListener('click', ()=> window.scrollTo({top:0,behavior:'smooth'}));
+
+function openMobileMenu(){ $('#mobileMenu').classList.add('open'); $('#mobileOverlay').classList.add('open'); }
+function closeMobileMenu(){ $('#mobileMenu').classList.remove('open'); $('#mobileOverlay').classList.remove('open'); }
+$('#openMobileMenu').addEventListener('click', openMobileMenu);
+$('#closeMobileMenu').addEventListener('click', closeMobileMenu);
+$('#mobileOverlay').addEventListener('click', closeMobileMenu);
+
+const navSections = ['hero','products','tools','academy','threat-intel','news','about','contact','support'];
+const navLinkEls = $$('.nav-links a');
+window.addEventListener('scroll', ()=>{
+  let current = navSections[0];
+  for(const id of navSections){
+    const el = $('#'+id);
+    if(el && el.getBoundingClientRect().top < window.innerHeight*0.4) current = id;
+  }
+  navLinkEls.forEach(a=> a.classList.toggle('active', a.getAttribute('href')==='#'+current));
+}, {passive:true});
+
+/* fade-up on scroll */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{ if(en.isIntersecting) en.target.classList.add('in'); });
+}, {threshold:0.12});
+function observeFades(){ $$('.fade-up').forEach(el=> io.observe(el)); }
+
+/* ============================================================
+   HERO CANVAS — cyber grid + particles
+============================================================ */
+(function heroCanvas(){
+  const c = $('#heroCanvas'); if(!c) return;
+  const ctx = c.getContext('2d');
+  let w,h,particles=[];
+  function resize(){
+    w = c.width = c.offsetWidth * devicePixelRatio;
+    h = c.height = c.offsetHeight * devicePixelRatio;
+  }
+  function initParticles(){
+    particles = Array.from({length: Math.min(70, Math.floor(w/40))}, ()=>({
+      x: Math.random()*w, y: Math.random()*h,
+      vx: (Math.random()-0.5)*0.4, vy: (Math.random()-0.5)*0.4,
+      r: Math.random()*1.6+0.6
+    }));
+  }
+  window.addEventListener('resize', ()=>{ resize(); initParticles(); });
+  resize(); initParticles();
+  function frame(){
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle = 'rgba(63,180,255,0.75)';
+    particles.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>w) p.vx*=-1;
+      if(p.y<0||p.y>h) p.vy*=-1;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r*devicePixelRatio,0,Math.PI*2); ctx.fill();
+    });
+    ctx.strokeStyle = 'rgba(63,180,255,0.12)';
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const a=particles[i], b=particles[j];
+        const dx=a.x-b.x, dy=a.y-b.y, dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist < 130*devicePixelRatio){
+          ctx.globalAlpha = 1 - dist/(130*devicePixelRatio);
+          ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ============================================================
+   COMMAND PALETTE
+============================================================ */
+const cmdIndex = [];
+function registerCmd(label, hint, action){ cmdIndex.push({label, hint, action}); }
+function renderCmd(query){
+  const results = !query ? cmdIndex.slice(0,8) : cmdIndex.filter(c=> c.label.toLowerCase().includes(query.toLowerCase())).slice(0,10);
+  $('#cmdResults').innerHTML = results.map((r,i)=>`<div class="cmd-result${i===0?' sel':''}" data-idx="${i}"><span>${escapeHtml(r.label)}</span><span class="hint" style="margin:0;">${escapeHtml(r.hint||'')}</span></div>`).join('') || '<p class="hint" style="padding:14px;">No matches.</p>';
+  $$('.cmd-result').forEach((el,i)=> el.addEventListener('click', ()=>{ results[i].action(); closeCmd(); }));
+}
+function openCmd(){ $('#cmdOverlay').classList.add('open'); $('#cmdPalette').classList.add('open'); $('#cmdInput').value=''; renderCmd(''); setTimeout(()=>$('#cmdInput').focus(),50); }
+function closeCmd(){ $('#cmdOverlay').classList.remove('open'); $('#cmdPalette').classList.remove('open'); }
+$('#openSearch').addEventListener('click', openCmd);
+$('#cmdOverlay').addEventListener('click', closeCmd);
+$('#cmdInput').addEventListener('input', e=> renderCmd(e.target.value));
+document.addEventListener('keydown', e=>{
+  if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); openCmd(); }
+  if(e.key === 'Escape'){ closeCmd(); closeModal(); }
+});
+navSections.forEach(id=> registerCmd(id.replace('-',' ').replace(/\b\w/g,c=>c.toUpperCase()), 'Jump to section', ()=> $('#'+id).scrollIntoView({behavior:'smooth'})));
+
+/* ============================================================
+   GENERIC MODAL SYSTEM
+============================================================ */
+function openModal(title, bodyHtml){
+  $('#modalTitle').innerHTML = title;
+  $('#modalBody').innerHTML = bodyHtml;
+  $('#modalOverlay').classList.add('open');
+  $('#modalPanel').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  $('#modalOverlay').classList.remove('open');
+  $('#modalPanel').classList.remove('open');
+  document.body.style.overflow='';
+}
+$('#modalCloseBtn').addEventListener('click', closeModal);
+$('#modalOverlay').addEventListener('click', closeModal);
+
+/* ============================================================
+   FOOTER STATIC MODALS
+============================================================ */
+const staticModals = {
+  privacy: ['Privacy Policy', `<p>Sentinel Labs runs entirely in your browser. We do not operate a backend server, and we do not collect, store, or transmit personal data to any Sentinel-controlled server.</p><p style="margin-top:12px;">Data you enter into tools (passwords, notes, text) stays in your browser's memory or local storage and is never sent anywhere unless a tool explicitly queries a third-party public API you triggered (e.g. an IP lookup) — in which case only the minimum data required for that lookup is sent directly from your browser to that third party.</p><p style="margin-top:12px;">Local Storage data can be cleared at any time via your browser settings or the Local Storage Viewer tool.</p>`],
+  terms: ['Terms of Service', `<p>Sentinel Labs is provided "as is" for educational and defensive security purposes. Tools are provided without warranty of any kind.</p><p style="margin-top:12px;">You agree not to use any tool on this platform for unauthorized access, harassment, or any illegal activity. This platform contains no offensive security tooling and must not be adapted to include any.</p>`],
+  docs: ['Documentation', `<p>Every tool card in the Toolkit section opens a self-contained panel — enter input, get instant output, copy or export results.</p><ul style="margin-top:12px;padding-left:20px;color:var(--ink-1);"><li>Press <b>Ctrl/Cmd + K</b> to search tools and sections instantly.</li><li>Star a tool card to pin it to your Dashboard favorites.</li><li>Exported results are saved under "Saved Results" on your Dashboard, stored locally.</li><li>Academy progress, quiz scores, and achievements persist in Local Storage on this device.</li></ul>`],
+  status: ['Platform Status', `<div id="statusModalBody">Checking systems…</div>`]
+};
+$$('[data-modal]').forEach(el=> el.addEventListener('click', e=>{
+  e.preventDefault();
+  const [title, body] = staticModals[el.dataset.modal];
+  openModal(title, body);
+  if(el.dataset.modal==='status') renderStatusModal();
+}));
+function renderStatusModal(){
+  const checks = [
+    ['Web Crypto API', !!(window.crypto && window.crypto.subtle)],
+    ['Local Storage', (()=>{try{localStorage.setItem('__t','1');localStorage.removeItem('__t');return true;}catch(e){return false;}})()],
+    ['Secure Context (HTTPS)', window.isSecureContext],
+    ['Clipboard API', !!(navigator.clipboard)],
+    ['Network Online', navigator.onLine],
+    ['Canvas Rendering', !!document.createElement('canvas').getContext],
+  ];
+  $('#statusModalBody').innerHTML = checks.map(([label,ok])=>
+    `<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);"><span>${label}</span><span class="tag ${ok?'ok':'danger'}">${ok?'Operational':'Unavailable'}</span></div>`
+  ).join('');
+}
+
+/* ============================================================
+   COPY BUTTONS (delegated)
+============================================================ */
+document.addEventListener('click', e=>{
+  const t = e.target.closest('.copy-trigger');
+  if(t){ copyText(t.dataset.copy || t.previousElementSibling?.textContent || ''); }
+});
+
+/* ============================================================================================
+   DASHBOARD: CLOCK / STATUS / ACTIVITY / FAVORITES / RECENTS / SAVED RESULTS
+============================================================================================ */
+function tickClock(){
+  const now = new Date();
+  const time = now.toLocaleTimeString();
+  const date = now.toLocaleDateString(undefined, {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+  const clockEl = $('#digitalClockMain'); if(clockEl) clockEl.textContent = time;
+  const dateEl = $('#dateMain'); if(dateEl) dateEl.textContent = date;
+  const toolClock = $('#toolClockDisplay'); if(toolClock) toolClock.textContent = time;
+  const toolDate = $('#toolClockDate'); if(toolDate) toolDate.textContent = date;
+}
+setInterval(tickClock, 1000); tickClock();
+
+function renderDashStatus(){
+  $('#statCrypto').innerHTML = (window.crypto && window.crypto.subtle) ? '<span class="tag ok">Active</span>' : '<span class="tag danger">Unavailable</span>';
+  let storageOk = true; try{ localStorage.setItem('__t','1'); localStorage.removeItem('__t'); }catch(e){ storageOk=false; }
+  $('#statStorage').innerHTML = storageOk ? '<span class="tag ok">Active</span>' : '<span class="tag danger">Blocked</span>';
+  $('#statNetwork').innerHTML = navigator.onLine ? '<span class="tag ok">Online</span>' : '<span class="tag warn">Offline</span>';
+  $('#statHttps').innerHTML = window.isSecureContext ? '<span class="tag ok">Secure</span>' : '<span class="tag warn">Not Secure</span>';
+}
+renderDashStatus();
+
+const activityColors = {ok:'var(--ok)', warn:'var(--warn)', info:'var(--electric)'};
+function renderActivity(){
+  const list = store.get('activity', []);
+  const el = $('#activityFeed');
+  el.innerHTML = list.length ? list.map(a=>
+    `<div class="activity-item"><span class="activity-dot" style="background:${activityColors[a.kind]||activityColors.ok}"></span><div><div>${escapeHtml(a.text)}</div><div class="hint" style="margin-top:2px;">${new Date(a.time).toLocaleTimeString()}</div></div></div>`
+  ).join('') : '<p class="hint">No activity yet — try a tool below.</p>';
+}
+function renderFavorites(){
+  const favs = store.get('favorites', []);
+  const el = $('#favoritesList');
+  el.innerHTML = favs.length ? favs.map(id=>{
+    const tool = allTools.find(t=>t.id===id);
+    return tool ? `<div class="activity-item" style="cursor:pointer;" data-open-tool="${id}"><span>${tool.icon}</span><div>${tool.name}</div></div>` : '';
+  }).join('') : '<p class="hint">Star a tool to pin it here.</p>';
+  $$('#favoritesList [data-open-tool]').forEach(el=> el.addEventListener('click', ()=> openToolById(el.dataset.openTool)));
+}
+function renderRecentSearches(){
+  const list = store.get('recentSearches', []);
+  $('#recentSearches').innerHTML = list.length ? list.map(r=> `<div class="activity-item"><span>🔎</span><div>${escapeHtml(r.text)}</div></div>`).join('') : '<p class="hint">Your recent lookups appear here.</p>';
+}
+function renderSavedResults(){
+  const list = store.get('savedResults', []);
+  $('#savedResults').innerHTML = list.length ? list.map((r,i)=>
+    `<div class="activity-item"><span>💾</span><div style="flex:1;"><div>${escapeHtml(r.label)}</div><div class="hint" style="margin-top:2px;">${new Date(r.time).toLocaleString()}</div></div><button class="btn btn-ghost btn-sm" data-download-saved="${i}">Export</button></div>`
+  ).join('') : '<p class="hint">Exported tool results are listed here.</p>';
+  $$('#savedResults [data-download-saved]').forEach(btn=> btn.addEventListener('click', ()=>{
+    const item = list[+btn.dataset.downloadSaved];
+    downloadText(item.label.replace(/\s+/g,'_')+'.txt', item.content);
+  }));
+}
+renderActivity(); renderRecentSearches(); renderSavedResults();
+document.addEventListener('click', e=>{
+  const q = e.target.closest('[data-open-tool]');
+  if(q) openToolById(q.dataset.openTool);
+});
+
+/* ============================================================================================
+   CRYPTO HELPERS (SHA via WebCrypto, MD5 pure-JS)
+============================================================================================ */
+async function sha(algo, text){
+  const enc = new TextEncoder().encode(text);
+  const buf = await crypto.subtle.digest(algo, enc);
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+// Public-domain compact MD5 implementation
+function md5(str){
+  function rl(n,c){return (n<<c)|(n>>>(32-c));}
+  function cv(x,y,z){return x&y|(~x&z);}
+  function gv(x,y,z){return x&z|(y&~z);}
+  function hv(x,y,z){return x^y^z;}
+  function iv(x,y,z){return y^(x|(~z));}
+  function ff(a,b,c,d,x,s,t){a=(a+cv(b,c,d)+x+t)|0;return (rl(a,s)+b)|0;}
+  function gg(a,b,c,d,x,s,t){a=(a+gv(b,c,d)+x+t)|0;return (rl(a,s)+b)|0;}
+  function hh(a,b,c,d,x,s,t){a=(a+hv(b,c,d)+x+t)|0;return (rl(a,s)+b)|0;}
+  function ii(a,b,c,d,x,s,t){a=(a+iv(b,c,d)+x+t)|0;return (rl(a,s)+b)|0;}
+  function toWords(str){
+    const bytes = new TextEncoder().encode(str);
+    const nblk = ((bytes.length+8)>>6)+1;
+    const blks = new Array(nblk*16).fill(0);
+    for(let i=0;i<bytes.length;i++) blks[i>>2] |= bytes[i] << ((i%4)*8);
+    blks[bytes.length>>2] |= 0x80 << ((bytes.length%4)*8);
+    blks[nblk*16-2] = bytes.length*8;
+    return blks;
+  }
+  const x = toWords(str);
+  let a=1732584193,b=-271733879,c=-1732584194,d=271733878;
+  for(let i=0;i<x.length;i+=16){
+    const oa=a,ob=b,oc=c,od=d;
+    a=ff(a,b,c,d,x[i+0],7,-680876936); d=ff(d,a,b,c,x[i+1],12,-389564586); c=ff(c,d,a,b,x[i+2],17,606105819); b=ff(b,c,d,a,x[i+3],22,-1044525330);
+    a=ff(a,b,c,d,x[i+4],7,-176418897); d=ff(d,a,b,c,x[i+5],12,1200080426); c=ff(c,d,a,b,x[i+6],17,-1473231341); b=ff(b,c,d,a,x[i+7],22,-45705983);
+    a=ff(a,b,c,d,x[i+8],7,1770035416); d=ff(d,a,b,c,x[i+9],12,-1958414417); c=ff(c,d,a,b,x[i+10],17,-42063); b=ff(b,c,d,a,x[i+11],22,-1990404162);
+    a=ff(a,b,c,d,x[i+12],7,1804603682); d=ff(d,a,b,c,x[i+13],12,-40341101); c=ff(c,d,a,b,x[i+14],17,-1502002290); b=ff(b,c,d,a,x[i+15],22,1236535329);
+    a=gg(a,b,c,d,x[i+1],5,-165796510); d=gg(d,a,b,c,x[i+6],9,-1069501632); c=gg(c,d,a,b,x[i+11],14,643717713); b=gg(b,c,d,a,x[i+0],20,-373897302);
+    a=gg(a,b,c,d,x[i+5],5,-701558691); d=gg(d,a,b,c,x[i+10],9,38016083); c=gg(c,d,a,b,x[i+15],14,-660478335); b=gg(b,c,d,a,x[i+4],20,-405537848);
+    a=gg(a,b,c,d,x[i+9],5,568446438); d=gg(d,a,b,c,x[i+14],9,-1019803690); c=gg(c,d,a,b,x[i+3],14,-187363961); b=gg(b,c,d,a,x[i+8],20,1163531501);
+    a=gg(a,b,c,d,x[i+13],5,-1444681467); d=gg(d,a,b,c,x[i+2],9,-51403784); c=gg(c,d,a,b,x[i+7],14,1735328473); b=gg(b,c,d,a,x[i+12],20,-1926607734);
+    a=hh(a,b,c,d,x[i+5],4,-378558); d=hh(d,a,b,c,x[i+8],11,-2022574463); c=hh(c,d,a,b,x[i+11],16,1839030562); b=hh(b,c,d,a,x[i+14],23,-35309556);
+    a=hh(a,b,c,d,x[i+1],4,-1530992060); d=hh(d,a,b,c,x[i+4],11,1272893353); c=hh(c,d,a,b,x[i+7],16,-155497632); b=hh(b,c,d,a,x[i+10],23,-1094730640);
+    a=hh(a,b,c,d,x[i+13],4,681279174); d=hh(d,a,b,c,x[i+0],11,-358537222); c=hh(c,d,a,b,x[i+3],16,-722521979); b=hh(b,c,d,a,x[i+6],23,76029189);
+    a=hh(a,b,c,d,x[i+9],4,-640364487); d=hh(d,a,b,c,x[i+12],11,-421815835); c=hh(c,d,a,b,x[i+15],16,530742520); b=hh(b,c,d,a,x[i+2],23,-995338651);
+    a=ii(a,b,c,d,x[i+0],6,-198630844); d=ii(d,a,b,c,x[i+7],10,1126891415); c=ii(c,d,a,b,x[i+14],15,-1416354905); b=ii(b,c,d,a,x[i+5],21,-57434055);
+    a=ii(a,b,c,d,x[i+12],6,1700485571); d=ii(d,a,b,c,x[i+3],10,-1894986606); c=ii(c,d,a,b,x[i+10],15,-1051523); b=ii(b,c,d,a,x[i+1],21,-2054922799);
+    a=ii(a,b,c,d,x[i+8],6,1873313359); d=ii(d,a,b,c,x[i+15],10,-30611744); c=ii(c,d,a,b,x[i+6],15,-1560198380); b=ii(b,c,d,a,x[i+13],21,1309151649);
+    a=ii(a,b,c,d,x[i+4],6,-145523070); d=ii(d,a,b,c,x[i+11],10,-1120210379); c=ii(c,d,a,b,x[i+2],15,718787259); b=ii(b,c,d,a,x[i+9],21,-343485551);
+    a=(a+oa)|0; b=(b+ob)|0; c=(c+oc)|0; d=(d+od)|0;
+  }
+  function toHex(n){
+    let s='';
+    for(let i=0;i<4;i++) s += ((n>>(i*8))&255).toString(16).padStart(2,'0');
+    return s;
+  }
+  return toHex(a)+toHex(b)+toHex(c)+toHex(d);
+}
+
+/* ============================================================================================
+   TOOL DEFINITIONS
+============================================================================================ */
+function icon(svg){ return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${svg}</svg>`; }
+const ICONS = {
+  key: icon('<path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3-3L21 7l-3 3m-3.5-3.5L18.5 3"/>'),
+  shield: icon('<path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/>'),
+  hash: icon('<line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/>'),
+  code: icon('<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>'),
+  link: icon('<path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/>'),
+  id: icon('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><line x1="15" y1="8" x2="19" y2="8"/><line x1="15" y1="12" x2="19" y2="12"/><line x1="7" y1="16" x2="17" y2="16"/>'),
+  qr: icon('<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><line x1="17" y1="17" x2="17" y2="21"/><line x1="21" y1="17" x2="21" y2="21"/>'),
+  file: icon('<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/>'),
+  monitor: icon('<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>'),
+  cpu: icon('<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>'),
+  fingerprint: icon('<path d="M12 3a9 9 0 019 9v6"/><path d="M3 12a9 9 0 019-9"/><path d="M7 12a5 5 0 015-5"/><path d="M17 12a5 5 0 01-5 5"/>'),
+  cookie: icon('<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1"/><circle cx="14" cy="8" r="1"/><circle cx="15" cy="14" r="1"/>'),
+  storage: icon('<rect x="2" y="3" width="20" height="6" rx="1"/><rect x="2" y="15" width="20" height="6" rx="1"/><line x1="6" y1="6" x2="6" y2="6"/>'),
+  calc: icon('<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="14" x2="8" y2="14"/><line x1="12" y1="14" x2="12" y2="14"/><line x1="16" y1="14" x2="16" y2="14"/>'),
+  note: icon('<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="16" y2="16"/>'),
+  watch: icon('<circle cx="12" cy="13" r="8"/><polyline points="12 9 12 13 15 15"/><line x1="9" y1="1" x2="15" y2="1"/>'),
+  clock: icon('<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'),
+  globe: icon('<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 010 20 15 15 0 010-20z"/>'),
+  dns: icon('<circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v6M12 13l-6 4M12 13l6 4"/>'),
+  lock: icon('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>'),
+  weather: icon('<path d="M17.5 19a4.5 4.5 0 100-9h-1.8A7 7 0 105 15.5"/>'),
+  currency: icon('<circle cx="12" cy="12" r="10"/><path d="M9 8h4a2 2 0 010 4H9m0 0h4a2 2 0 010 4H9m2-8v8"/>'),
+  map: icon('<polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>'),
+  tech: icon('<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="12" y1="2" x2="12" y2="22"/>'),
+  ssl: icon('<path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><polyline points="9 12 11 14 15 10"/>'),
+  bug: icon('<rect x="8" y="6" width="8" height="12" rx="4"/><path d="M8 12H2M22 12h-6M12 6V2M9 4l1.5 2M15 4l-1.5 2M5 8l2 1.5M19 8l-2 1.5M5 16l2-1.5M19 16l-2-1.5"/>'),
+  news: icon('<path d="M4 4h16v16H4z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/>')
+};
+
+const allTools = [
+  {id:'password-gen', name:'Password Generator', desc:'Create strong random passwords.', cat:'generators', icon:ICONS.key},
+  {id:'password-strength', name:'Password Strength Checker', desc:'Analyze password entropy in real time.', cat:'generators', icon:ICONS.shield},
+  {id:'sha256', name:'SHA-256 Generator', desc:'Compute the SHA-256 digest of any text.', cat:'crypto', icon:ICONS.hash},
+  {id:'sha1', name:'SHA-1 Generator', desc:'Compute the SHA-1 digest of any text.', cat:'crypto', icon:ICONS.hash},
+  {id:'md5', name:'MD5 Generator', desc:'Compute the MD5 digest of any text.', cat:'crypto', icon:ICONS.hash},
+  {id:'base64-encode', name:'Base64 Encoder', desc:'Encode text to Base64.', cat:'crypto', icon:ICONS.code},
+  {id:'base64-decode', name:'Base64 Decoder', desc:'Decode Base64 back to text.', cat:'crypto', icon:ICONS.code},
+  {id:'url-encode', name:'URL Encoder', desc:'Percent-encode a URL or string.', cat:'utilities', icon:ICONS.link},
+  {id:'url-decode', name:'URL Decoder', desc:'Decode a percent-encoded URL.', cat:'utilities', icon:ICONS.link},
+  {id:'jwt-decode', name:'JWT Decoder', desc:'Inspect JSON Web Token contents.', cat:'crypto', icon:ICONS.id},
+  {id:'uuid-gen', name:'UUID Generator', desc:'Generate RFC 4122 v4 UUIDs.', cat:'generators', icon:ICONS.fingerprint},
+  {id:'token-gen', name:'Random Token Generator', desc:'Cryptographically secure random tokens.', cat:'generators', icon:ICONS.key},
+  {id:'qr-gen', name:'QR Code Generator', desc:'Turn text or URLs into a QR code.', cat:'generators', icon:ICONS.qr},
+  {id:'file-hash', name:'File Hash Calculator', desc:'Compute SHA-256/SHA-1 of any local file.', cat:'crypto', icon:ICONS.file},
+  {id:'browser-info', name:'Browser Information', desc:'Inspect your browser environment.', cat:'inspectors', icon:ICONS.monitor},
+  {id:'screen-res', name:'Screen Resolution', desc:'View display and viewport metrics.', cat:'inspectors', icon:ICONS.monitor},
+  {id:'device-info', name:'Device Information', desc:'Hardware and platform details.', cat:'inspectors', icon:ICONS.cpu},
+  {id:'fingerprint-demo', name:'Browser Fingerprint Demo', desc:'See how sites can fingerprint your canvas.', cat:'inspectors', icon:ICONS.fingerprint},
+  {id:'cookie-viewer', name:'Cookie Viewer', desc:'View cookies set on this site.', cat:'inspectors', icon:ICONS.cookie},
+  {id:'localstorage-viewer', name:'Local Storage Viewer', desc:'Inspect this site\'s Local Storage.', cat:'inspectors', icon:ICONS.storage},
+  {id:'calculator', name:'Calculator', desc:'A precise everyday calculator.', cat:'utilities', icon:ICONS.calc},
+  {id:'notes', name:'Notes', desc:'Private notes saved to this browser.', cat:'utilities', icon:ICONS.note},
+  {id:'stopwatch', name:'Stopwatch', desc:'Lap-capable stopwatch.', cat:'utilities', icon:ICONS.watch},
+  {id:'digital-clock', name:'Digital Clock', desc:'Large live clock and date.', cat:'utilities', icon:ICONS.clock},
+];
+const apiTools = [
+  {id:'ip-info', name:'Public IP & Location', desc:'IP, country, city, ISP, timezone.', icon:ICONS.globe},
+  {id:'weather', name:'Weather Lookup', desc:'Live weather for any city.', icon:ICONS.weather},
+  {id:'dns-lookup', name:'DNS Lookup', desc:'Query DNS records for a domain.', icon:ICONS.dns},
+  {id:'whois-lookup', name:'WHOIS / Domain Info', desc:'Registry data via RDAP.', icon:ICONS.globe},
+  {id:'ssl-checker', name:'SSL Reachability Checker', desc:'Verify a domain serves HTTPS.', icon:ICONS.ssl},
+  {id:'tech-detector', name:'Website Technology Detector', desc:'Heuristic tech fingerprinting.', icon:ICONS.tech},
+  {id:'url-reputation', name:'URL Reputation Checker', desc:'Check a URL via Google Safe Browsing.', icon:ICONS.bug},
+  {id:'currency', name:'Currency Converter', desc:'Live exchange rates.', icon:ICONS.currency},
+  {id:'maps', name:'Location Map', desc:'View your approximate location on a map.', icon:ICONS.map},
+];
+
+/* ============================================================================================
+   RENDER TOOL GRIDS
+============================================================================================ */
+function renderToolsGrid(filter){
+  const grid = $('#toolsGrid');
+  const list = (!filter||filter==='all') ? allTools : allTools.filter(t=>t.cat===filter);
+  grid.innerHTML = list.map(t=>{
+    const favs = store.get('favorites', []);
+    const starred = favs.includes(t.id);
+    return `<div class="card tool-card fade-up" data-open-tool="${t.id}">
+      <div style="display:flex;justify-content:space-between;">
+        <div class="tool-icon">${t.icon}</div>
+        <button class="icon-btn btn-sm fav-star" data-fav="${t.id}" style="width:30px;height:30px;" title="${starred?'Unpin':'Pin to favorites'}">${starred?'★':'☆'}</button>
+      </div>
+      <h3>${t.name}</h3><p>${t.desc}</p>
+    </div>`;
+  }).join('');
+  observeFades();
+  $$('.fav-star').forEach(btn=> btn.addEventListener('click', e=>{
+    e.stopPropagation();
+    let favs = store.get('favorites', []);
+    const id = btn.dataset.fav;
+    if(favs.includes(id)) favs = favs.filter(f=>f!==id); else favs.push(id);
+    store.set('favorites', favs);
+    renderToolsGrid(currentToolFilter);
+    renderFavorites();
+  }));
+}
+let currentToolFilter = 'all';
+$$('#toolCatTabs button').forEach(btn=> btn.addEventListener('click', ()=>{
+  $$('#toolCatTabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  currentToolFilter = btn.dataset.cat;
+  renderToolsGrid(currentToolFilter);
+}));
+renderToolsGrid('all');
+allTools.forEach(t=> registerCmd(t.name, 'Open tool', ()=> openToolById(t.id)));
+
+function renderApiToolsGrid(){
+  $('#apiToolsGrid').innerHTML = apiTools.map(t=>
+    `<div class="card tool-card fade-up" data-open-tool="${t.id}"><div class="tool-icon">${t.icon}</div><h3>${t.name}</h3><p>${t.desc}</p></div>`
+  ).join('');
+  observeFades();
+}
+renderApiToolsGrid();
+apiTools.forEach(t=> registerCmd(t.name, 'Open live tool', ()=> openToolById(t.id)));
+
+function openToolById(id){
+  const def = TOOL_RENDERERS[id];
+  if(def) def();
+}
+
+/* ============================================================================================
+   TOOL RENDERERS
+============================================================================================ */
+const TOOL_RENDERERS = {};
+
+TOOL_RENDERERS['password-gen'] = function(){
+  openModal(ICONS.key+' Password Generator', `
+    <div class="field"><label class="field-label">Length: <b id="pgLenVal">16</b></label>
+      <div class="range-row"><input type="range" id="pgLen" min="6" max="64" value="16"></div></div>
+    <div class="chip-row">
+      <label class="chip"><input type="checkbox" id="pgUpper" checked> Uppercase</label>
+      <label class="chip"><input type="checkbox" id="pgLower" checked> Lowercase</label>
+      <label class="chip"><input type="checkbox" id="pgNums" checked> Numbers</label>
+      <label class="chip"><input type="checkbox" id="pgSym" checked> Symbols</label>
+      <label class="chip"><input type="checkbox" id="pgAmbig"> Exclude ambiguous</label>
+    </div>
+    <div class="output-box" id="pgOutput" style="font-size:16px;">Click Generate</div>
+    <div style="display:flex;gap:10px;margin-top:14px;">
+      <button class="btn btn-primary" id="pgGenerate">Generate</button>
+      <button class="btn btn-ghost" id="pgCopy">Copy</button>
+      <button class="btn btn-ghost" id="pgExport">Export</button>
+    </div>
+  `);
+  const lenEl=$('#pgLen'), lenVal=$('#pgLenVal');
+  lenEl.addEventListener('input', ()=> lenVal.textContent = lenEl.value);
+  function gen(){
+    const upper='ABCDEFGHIJKLMNOPQRSTUVWXYZ', lower='abcdefghijklmnopqrstuvwxyz', nums='0123456789', sym='!@#$%^&*()-_=+[]{};:,.<>?';
+    const ambig='il1LoO0';
+    let pool='';
+    if($('#pgUpper').checked) pool+=upper;
+    if($('#pgLower').checked) pool+=lower;
+    if($('#pgNums').checked) pool+=nums;
+    if($('#pgSym').checked) pool+=sym;
+    if($('#pgAmbig').checked) pool = pool.split('').filter(c=>!ambig.includes(c)).join('');
+    if(!pool){ $('#pgOutput').textContent='Select at least one character set.'; return; }
+    const len = +lenEl.value;
+    const bytes = new Uint32Array(len);
+    crypto.getRandomValues(bytes);
+    let out=''; for(let i=0;i<len;i++) out += pool[bytes[i]%pool.length];
+    $('#pgOutput').textContent = out;
+    logActivity('Generated a '+len+'-character password');
+  }
+  $('#pgGenerate').addEventListener('click', gen);
+  $('#pgCopy').addEventListener('click', ()=> copyText($('#pgOutput').textContent));
+  $('#pgExport').addEventListener('click', ()=> saveResult('Generated Password', $('#pgOutput').textContent));
+  gen();
+};
+
+TOOL_RENDERERS['password-strength'] = function(){
+  openModal(ICONS.shield+' Password Strength Checker', `
+    <div class="field"><label class="field-label">Enter a password to analyze</label><input type="password" id="psInput" placeholder="Type or paste a password…"></div>
+    <button class="btn btn-ghost btn-sm" id="psToggle" type="button" style="margin-bottom:14px;">Show/Hide</button>
+    <div class="strength-meter"><span id="psBar" style="width:0%;background:var(--danger);"></span></div>
+    <div class="hint" id="psLabel">Strength: —</div>
+    <div class="divider"></div>
+    <table class="kv-table" id="psChecks"></table>
+  `);
+  const checks = [
+    ['length', p=>p.length>=12, 'At least 12 characters'],
+    ['upper', p=>/[A-Z]/.test(p), 'Contains uppercase letters'],
+    ['lower', p=>/[a-z]/.test(p), 'Contains lowercase letters'],
+    ['num', p=>/[0-9]/.test(p), 'Contains numbers'],
+    ['sym', p=>/[^A-Za-z0-9]/.test(p), 'Contains symbols'],
+    ['common', p=>!['password','123456','qwerty','letmein','111111','admin'].includes(p.toLowerCase()), 'Not a common password'],
+  ];
+  function analyze(){
+    const p = $('#psInput').value;
+    const passed = checks.filter(([,fn])=>fn(p)).length;
+    const pct = p? (passed/checks.length*100) : 0;
+    const bar = $('#psBar'); bar.style.width = pct+'%';
+    let label='Very Weak', color='var(--danger)';
+    if(pct>=100){label='Very Strong';color='var(--ok)';}
+    else if(pct>=80){label='Strong';color='var(--ok)';}
+    else if(pct>=60){label='Moderate';color='var(--warn)';}
+    else if(pct>=30){label='Weak';color='var(--warn)';}
+    bar.style.background=color;
+    $('#psLabel').innerHTML = p ? `Strength: <b style="color:${color}">${label}</b>` : 'Strength: —';
+    $('#psChecks').innerHTML = checks.map(([,fn,label])=> `<tr><td>${label}</td><td>${fn(p)?'<span class=\"tag ok\">Pass</span>':'<span class=\"tag danger\">Fail</span>'}</td></tr>`).join('');
+  }
+  $('#psInput').addEventListener('input', analyze);
+  $('#psToggle').addEventListener('click', ()=>{
+    const el = $('#psInput'); el.type = el.type==='password'?'text':'password';
+  });
+  analyze();
+};
+
+function textDigestTool(id, title, algo, isMd5){
+  TOOL_RENDERERS[id] = function(){
+    openModal(ICONS.hash+' '+title, `
+      <div class="field"><label class="field-label">Input text</label><textarea id="hashInput" placeholder="Type or paste text…"></textarea></div>
+      <div class="output-box" id="hashOutput">Result will appear here…</div>
+      <div style="display:flex;gap:10px;margin-top:14px;">
+        <button class="btn btn-ghost" id="hashCopy">Copy</button>
+        <button class="btn btn-ghost" id="hashExport">Export</button>
+      </div>
+    `);
+    async function run(){
+      const val = $('#hashInput').value;
+      if(!val){ $('#hashOutput').textContent='Result will appear here…'; return; }
+      const out = isMd5 ? md5(val) : await sha(algo, val);
+      $('#hashOutput').textContent = out;
+    }
+    $('#hashInput').addEventListener('input', run);
+    $('#hashCopy').addEventListener('click', ()=> copyText($('#hashOutput').textContent));
+    $('#hashExport').addEventListener('click', ()=>{ saveResult(title+' Result', $('#hashOutput').textContent); logActivity('Computed '+title); });
+  };
+}
+textDigestTool('sha256','SHA-256 Generator','SHA-256', false);
+textDigestTool('sha1','SHA-1 Generator','SHA-1', false);
+textDigestTool('md5','MD5 Generator','', true);
+
+TOOL_RENDERERS['base64-encode'] = function(){
+  openModal(ICONS.code+' Base64 Encoder', `
+    <div class="field"><label class="field-label">Plain text</label><textarea id="b64Input" placeholder="Type text to encode…"></textarea></div>
+    <div class="output-box" id="b64Output">Result will appear here…</div>
+    <div style="display:flex;gap:10px;margin-top:14px;"><button class="btn btn-ghost" id="b64Copy">Copy</button></div>
+  `);
+  function run(){
+    const val = $('#b64Input').value;
+    try{ $('#b64Output').textContent = val ? btoa(unescape(encodeURIComponent(val))) : 'Result will appear here…'; }
+    catch(e){ $('#b64Output').textContent = 'Error encoding input.'; }
+  }
+  $('#b64Input').addEventListener('input', run);
+  $('#b64Copy').addEventListener('click', ()=> copyText($('#b64Output').textContent));
+};
+TOOL_RENDERERS['base64-decode'] = function(){
+  openModal(ICONS.code+' Base64 Decoder', `
+    <div class="field"><label class="field-label">Base64 text</label><textarea id="b64dInput" placeholder="Paste Base64 to decode…"></textarea></div>
+    <div class="output-box" id="b64dOutput">Result will appear here…</div>
+    <div style="display:flex;gap:10px;margin-top:14px;"><button class="btn btn-ghost" id="b64dCopy">Copy</button></div>
+  `);
+  function run(){
+    const val = $('#b64dInput').value.trim();
+    if(!val){ $('#b64dOutput').textContent='Result will appear here…'; return; }
+    try{ $('#b64dOutput').textContent = decodeURIComponent(escape(atob(val))); }
+    catch(e){ $('#b64dOutput').textContent = 'Invalid Base64 input.'; }
+  }
+  $('#b64dInput').addEventListener('input', run);
+  $('#b64dCopy').addEventListener('click', ()=> copyText($('#b64dOutput').textContent));
+};
+TOOL_RENDERERS['url-encode'] = function(){
+  openModal(ICONS.link+' URL Encoder', `
+    <div class="field"><label class="field-label">Text or URL</label><textarea id="ueInput" placeholder="Type text to encode…"></textarea></div>
+    <div class="output-box" id="ueOutput">Result will appear here…</div>
+    <div style="display:flex;gap:10px;margin-top:14px;"><button class="btn btn-ghost" id="ueCopy">Copy</button></div>
+  `);
+  function run(){ const v=$('#ueInput').value; $('#ueOutput').textContent = v? encodeURIComponent(v) : 'Result will appear here…'; }
+  $('#ueInput').addEventListener('input', run);
+  $('#ueCopy').addEventListener('click', ()=> copyText($('#ueOutput').textContent));
+};
+TOOL_RENDERERS['url-decode'] = function(){
+  openModal(ICONS.link+' URL Decoder', `
+    <div class="field"><label class="field-label">Encoded URL/text</label><textarea id="udInput" placeholder="Paste encoded text…"></textarea></div>
+    <div class="output-box" id="udOutput">Result will appear here…</div>
+    <div style="display:flex;gap:10px;margin-top:14px;"><button class="btn btn-ghost" id="udCopy">Copy</button></div>
+  `);
+  function run(){
+    const v=$('#udInput').value;
+    try{ $('#udOutput').textContent = v? decodeURIComponent(v) : 'Result will appear here…'; }
+    catch(e){ $('#udOutput').textContent='Invalid encoded input.'; }
+  }
+  $('#udInput').addEventListener('input', run);
+  $('#udCopy').addEventListener('click', ()=> copyText($('#udOutput').textContent));
+};
+
+TOOL_RENDERERS['jwt-decode'] = function(){
+  openModal(ICONS.id+' JWT Decoder', `
+    <div class="field"><label class="field-label">JWT token</label><textarea id="jwtInput" placeholder="Paste a JWT (header.payload.signature)…"></textarea></div>
+    <div class="hint" style="margin-bottom:10px;">Decoding happens entirely in your browser. The signature is never verified — this is a read-only inspector.</div>
+    <div id="jwtOutput"></div>
+  `);
+  function b64urlDecode(str){
+    str = str.replace(/-/g,'+').replace(/_/g,'/');
+    while(str.length%4) str+='=';
+    return decodeURIComponent(escape(atob(str)));
+  }
+  function run(){
+    const val = $('#jwtInput').value.trim();
+    const out = $('#jwtOutput');
+    if(!val){ out.innerHTML=''; return; }
+    const parts = val.split('.');
+    if(parts.length<2){ out.innerHTML = '<div class="error-msg">Not a valid JWT — expected 3 dot-separated segments.</div>'; return; }
+    try{
+      const header = JSON.parse(b64urlDecode(parts[0]));
+      const payload = JSON.parse(b64urlDecode(parts[1]));
+      out.innerHTML = `<label class="field-label">Header</label><div class="output-box">${escapeHtml(JSON.stringify(header,null,2))}</div>
+        <label class="field-label" style="margin-top:14px;">Payload</label><div class="output-box">${escapeHtml(JSON.stringify(payload,null,2))}</div>`;
+    }catch(e){ out.innerHTML = '<div class="error-msg">Could not parse token segments as JSON.</div>'; }
+  }
+  $('#jwtInput').addEventListener('input', run);
+};
+
+TOOL_RENDERERS['uuid-gen'] = function(){
+  openModal(ICONS.fingerprint+' UUID Generator', `
+    <div class="output-box" id="uuidOutput" style="font-size:16px;"></div>
+    <div style="display:flex;gap:10px;margin-top:14px;">
+      <button class="btn btn-primary" id="uuidGenerate">Generate New</button>
+      <button class="btn btn-ghost" id="uuidCopy">Copy</button>
+      <button class="btn btn-ghost" id="uuidBulk">Generate 10</button>
+    </div>
+  `);
+  function gen(){ return crypto.randomUUID(); }
+  $('#uuidOutput').textContent = gen();
+  $('#uuidGenerate').addEventListener('click', ()=> $('#uuidOutput').textContent = gen());
+  $('#uuidCopy').addEventListener('click', ()=> copyText($('#uuidOutput').textContent));
+  $('#uuidBulk').addEventListener('click', ()=> $('#uuidOutput').textContent = Array.from({length:10},gen).join('\\n'));
+};
+TOOL_RENDERERS['token-gen'] = function(){
+  openModal(ICONS.key+' Random Token Generator', `
+    <div class="field"><label class="field-label">Byte length: <b id="tokLenVal">32</b></label><input type="range" id="tokLen" min="8" max="128" value="32"></div>
+    <div class="chip-row">
+      <label class="chip"><input type="radio" name="tokFmt" value="hex" checked> Hex</label>
+      <label class="chip"><input type="radio" name="tokFmt" value="base64"> Base64</label>
+    </div>
+    <div class="output-box" id="tokOutput" style="word-break:break-all;"></div>
+    <div style="display:flex;gap:10px;margin-top:14px;">
+      <button class="btn btn-primary" id="tokGenerate">Generate</button>
+      <button class="btn btn-ghost" id="tokCopy">Copy</button>
+    </div>
+  `);
+  $('#tokLen').addEventListener('input', ()=> $('#tokLenVal').textContent = $('#tokLen').value);
+  function gen(){
+    const len = +$('#tokLen').value;
+    const bytes = new Uint8Array(len); crypto.getRandomValues(bytes);
+    const fmt = $('input[name=tokFmt]:checked').value;
+    $('#tokOutput').textContent = fmt==='hex'
+      ? Array.from(bytes).map(b=>b.toString(16).padStart(2,'0')).join('')
+      : btoa(String.fromCharCode(...bytes));
+  }
+  $('#tokGenerate').addEventListener('click', gen);
+  $$('input[name=tokFmt]').forEach(r=> r.addEventListener('change', gen));
+  $('#tokCopy').addEventListener('click', ()=> copyText($('#tokOutput').textContent));
+  gen();
+};
+
+TOOL_RENDERERS['qr-gen'] = function(){
+  openModal(ICONS.qr+' QR Code Generator', `
+    <div class="field"><label class="field-label">Text or URL to encode</label><input type="text" id="qrInput" placeholder="https://example.com" value="https://sentinellabs.dev"></div>
+    <div style="display:flex;justify-content:center;padding:16px;background:#fff;border-radius:12px;"><canvas id="qrCanvas" width="240" height="240"></canvas></div>
+    <div style="display:flex;gap:10px;margin-top:14px;"><button class="btn btn-ghost" id="qrDownload">Download PNG</button></div>
+    <div class="hint" id="qrError"></div>
+  `);
+  function run(){
+    const val = $('#qrInput').value || ' ';
+    try{
+      const qr = qrcode(0, 'M');
+      qr.addData(val); qr.make();
+      const modCount = qr.getModuleCount();
+      const canvas = $('#qrCanvas'); const ctx = canvas.getContext('2d');
+      const size = canvas.width; const cell = size/modCount;
+      ctx.fillStyle='#fff'; ctx.fillRect(0,0,size,size);
+      ctx.fillStyle='#0a1330';
+      for(let r=0;r<modCount;r++) for(let c=0;c<modCount;c++) if(qr.isDark(r,c)) ctx.fillRect(c*cell,r*cell,cell,cell);
+      $('#qrError').textContent='';
+    }catch(e){ $('#qrError').textContent = 'Could not generate QR — try shorter text.'; }
+  }
+  $('#qrInput').addEventListener('input', run);
+  $('#qrDownload').addEventListener('click', ()=>{
+    const a = document.createElement('a'); a.download='sentinel-qr.png'; a.href = $('#qrCanvas').toDataURL(); a.click();
+  });
+  run();
+};
+
+TOOL_RENDERERS['file-hash'] = function(){
+  openModal(ICONS.file+' File Hash Calculator', `
+    <div class="field"><label class="field-label">Choose a file</label><input type="file" id="fhInput"></div>
+    <div id="fhStatus" class="hint"></div>
+    <table class="kv-table" id="fhResults" style="display:none;">
+      <tr><td>File name</td><td id="fhName"></td></tr>
+      <tr><td>Size</td><td id="fhSize"></td></tr>
+      <tr><td>SHA-256</td><td id="fhSha256" style="font-family:var(--font-mono);font-size:12px;word-break:break-all;"></td></tr>
+      <tr><td>SHA-1</td><td id="fhSha1" style="font-family:var(--font-mono);font-size:12px;word-break:break-all;"></td></tr>
+    </table>
+  `);
+  $('#fhInput').addEventListener('change', async e=>{
+    const file = e.target.files[0]; if(!file) return;
+    $('#fhStatus').innerHTML = '<span class="loading-spinner"></span> Hashing file locally…';
+    const buf = await file.arrayBuffer();
+    const [sha256,sha1] = await Promise.all([crypto.subtle.digest('SHA-256',buf), crypto.subtle.digest('SHA-1',buf)]);
+    const toHex = b=> Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');
+    $('#fhName').textContent = file.name;
+    $('#fhSize').textContent = (file.size/1024).toFixed(2)+' KB';
+    $('#fhSha256').textContent = toHex(sha256);
+    $('#fhSha1').textContent = toHex(sha1);
+    $('#fhResults').style.display='';
+    $('#fhStatus').textContent='';
+    logActivity('Hashed file: '+file.name);
+  });
+};
+
+TOOL_RENDERERS['browser-info'] = function(){
+  const ua = navigator.userAgent;
+  openModal(ICONS.monitor+' Browser Information', `<table class="kv-table">
+    <tr><td>User Agent</td><td style="word-break:break-all;">${escapeHtml(ua)}</td></tr>
+    <tr><td>Browser Language</td><td>${escapeHtml(navigator.language)}</td></tr>
+    <tr><td>Languages</td><td>${escapeHtml((navigator.languages||[]).join(', '))}</td></tr>
+    <tr><td>Cookies Enabled</td><td>${navigator.cookieEnabled}</td></tr>
+    <tr><td>Do Not Track</td><td>${navigator.doNotTrack||'unspecified'}</td></tr>
+    <tr><td>Online</td><td>${navigator.onLine}</td></tr>
+    <tr><td>PDF Viewer</td><td>${navigator.pdfViewerEnabled ?? 'n/a'}</td></tr>
+  </table>`);
+};
+TOOL_RENDERERS['screen-res'] = function(){
+  openModal(ICONS.monitor+' Screen Resolution', `<table class="kv-table">
+    <tr><td>Screen Resolution</td><td>${screen.width} × ${screen.height}</td></tr>
+    <tr><td>Available Screen</td><td>${screen.availWidth} × ${screen.availHeight}</td></tr>
+    <tr><td>Viewport Size</td><td>${window.innerWidth} × ${window.innerHeight}</td></tr>
+    <tr><td>Color Depth</td><td>${screen.colorDepth}-bit</td></tr>
+    <tr><td>Device Pixel Ratio</td><td>${window.devicePixelRatio}</td></tr>
+    <tr><td>Orientation</td><td>${(screen.orientation&&screen.orientation.type)||'n/a'}</td></tr>
+  </table>`);
+};
+TOOL_RENDERERS['device-info'] = function(){
+  openModal(ICONS.cpu+' Device Information', `<table class="kv-table">
+    <tr><td>Platform</td><td>${escapeHtml(navigator.platform||'n/a')}</td></tr>
+    <tr><td>CPU Cores (reported)</td><td>${navigator.hardwareConcurrency||'n/a'}</td></tr>
+    <tr><td>Device Memory (reported)</td><td>${navigator.deviceMemory ? navigator.deviceMemory+' GB' : 'n/a'}</td></tr>
+    <tr><td>Touch Support</td><td>${'ontouchstart' in window || navigator.maxTouchPoints>0}</td></tr>
+    <tr><td>Max Touch Points</td><td>${navigator.maxTouchPoints||0}</td></tr>
+    <tr><td>Connection Type</td><td>${(navigator.connection&&navigator.connection.effectiveType)||'n/a'}</td></tr>
+  </table><div class="hint">Some values are only reported to the level of precision the browser exposes for privacy reasons.</div>`);
+};
+TOOL_RENDERERS['fingerprint-demo'] = function(){
+  openModal(ICONS.fingerprint+' Browser Fingerprint Demo', `
+    <p style="color:var(--ink-1);font-size:13.5px;margin-bottom:14px;">This is an educational demo showing how canvas rendering can be used to help identify browsers. Nothing here is transmitted anywhere.</p>
+    <div class="output-box" id="fpOutput">Computing…</div>
+  `);
+  setTimeout(async ()=>{
+    const canvas = document.createElement('canvas'); canvas.width=200; canvas.height=50;
+    const ctx = canvas.getContext('2d');
+    ctx.textBaseline='top'; ctx.font='16px Arial'; ctx.fillStyle='#f60'; ctx.fillRect(0,0,200,50);
+    ctx.fillStyle='#069'; ctx.fillText('Sentinel Labs 🛡', 2, 15);
+    ctx.fillStyle='rgba(102,204,0,0.7)'; ctx.fillText('Sentinel Labs 🛡', 4, 17);
+    const dataUrl = canvas.toDataURL();
+    const hash = await sha('SHA-256', dataUrl);
+    $('#fpOutput').textContent = 'Canvas fingerprint hash: '+hash.slice(0,32)+'…\\n\\nThis value depends on your GPU, OS font rendering, and browser — it can help sites recognize your browser across visits even without cookies.';
+  }, 200);
+};
+TOOL_RENDERERS['cookie-viewer'] = function(){
+  const cookies = document.cookie ? document.cookie.split(';').map(c=>c.trim()) : [];
+  openModal(ICONS.cookie+' Cookie Viewer', cookies.length ?
+    `<table class="kv-table">${cookies.map(c=>{const [k,...v]=c.split('=');return `<tr><td>${escapeHtml(k)}</td><td style="word-break:break-all;">${escapeHtml(v.join('='))}</td></tr>`;}).join('')}</table>`
+    : `<p class="hint">No cookies are currently set on this site.</p>`);
+};
+TOOL_RENDERERS['localstorage-viewer'] = function(){
+  const keys = Object.keys(localStorage);
+  openModal(ICONS.storage+' Local Storage Viewer', `
+    ${keys.length ? `<table class="kv-table">${keys.map(k=> `<tr><td style="word-break:break-all;">${escapeHtml(k)}</td><td style="word-break:break-all;max-width:280px;">${escapeHtml((localStorage.getItem(k)||'').slice(0,120))}</td></tr>`).join('')}</table>`
+    : '<p class="hint">Local Storage is empty.</p>'}
+    <button class="btn btn-ghost btn-sm" id="lsClear" style="margin-top:14px;">Clear Sentinel Data</button>
+  `);
+  $('#lsClear').addEventListener('click', ()=>{
+    Object.keys(localStorage).filter(k=>k.startsWith('sentinel:')).forEach(k=>localStorage.removeItem(k));
+    toast('Sentinel Labs local data cleared'); closeModal();
+    location.reload();
+  });
+};
+
+TOOL_RENDERERS['calculator'] = function(){
+  openModal(ICONS.calc+' Calculator', `
+    <input type="text" id="calcDisplay" readonly style="font-size:26px;text-align:right;margin-bottom:12px;font-family:var(--font-mono);" value="0">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;" id="calcGrid"></div>
+  `);
+  const keys = ['C','(',')','÷','7','8','9','×','4','5','6','-','1','2','3','+','0','.','⌫','='];
+  $('#calcGrid').innerHTML = keys.map(k=> `<button class="btn btn-ghost" data-key="${k}" style="justify-content:center;">${k}</button>`).join('');
+  let expr='';
+  const disp = $('#calcDisplay');
+  $$('#calcGrid [data-key]').forEach(btn=> btn.addEventListener('click', ()=>{
+    const k = btn.dataset.key;
+    if(k==='C'){ expr=''; }
+    else if(k==='⌫'){ expr = expr.slice(0,-1); }
+    else if(k==='='){
+      try{
+        const safe = expr.replace(/×/g,'*').replace(/÷/g,'/');
+        if(!/^[0-9+\-*/().\s]+$/.test(safe)) throw new Error('invalid');
+        const result = Function('"use strict";return ('+safe+')')();
+        expr = String(result);
+      }catch(e){ expr='Error'; }
+    } else { expr += k; }
+    disp.value = expr || '0';
+  }));
+};
+
+TOOL_RENDERERS['notes'] = function(){
+  openModal(ICONS.note+' Notes', `
+    <textarea id="notesArea" placeholder="Write private notes — saved automatically to this browser only…" style="min-height:220px;"></textarea>
+    <div class="hint" id="notesSaved">Saved locally</div>
+  `);
+  const area = $('#notesArea');
+  area.value = store.get('notesContent','');
+  let saveTimer;
+  area.addEventListener('input', ()=>{
+    clearTimeout(saveTimer);
+    $('#notesSaved').textContent='Saving…';
+    saveTimer = setTimeout(()=>{ store.set('notesContent', area.value); $('#notesSaved').textContent='Saved locally · '+new Date().toLocaleTimeString(); }, 400);
+  });
+};
+
+TOOL_RENDERERS['stopwatch'] = function(){
+  openModal(ICONS.watch+' Stopwatch', `
+    <div style="text-align:center;font-family:var(--font-mono);font-size:42px;font-weight:700;color:var(--cyan);" id="swDisplay">00:00.00</div>
+    <div style="display:flex;gap:10px;justify-content:center;margin:18px 0;">
+      <button class="btn btn-primary" id="swStart">Start</button>
+      <button class="btn btn-ghost" id="swLap">Lap</button>
+      <button class="btn btn-ghost" id="swReset">Reset</button>
+    </div>
+    <div id="swLaps" style="max-height:140px;overflow-y:auto;"></div>
+  `);
+  let running=false, startTime=0, elapsed=0, laps=[], raf;
+  function fmt(ms){
+    const m = Math.floor(ms/60000), s=Math.floor((ms%60000)/1000), cs=Math.floor((ms%1000)/10);
+    return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+String(cs).padStart(2,'0');
+  }
+  function tick(){ if(!running) return; $('#swDisplay').textContent = fmt(Date.now()-startTime+elapsed); raf=requestAnimationFrame(tick); }
+  $('#swStart').addEventListener('click', ()=>{
+    running = !running;
+    $('#swStart').textContent = running?'Pause':'Start';
+    if(running){ startTime=Date.now(); tick(); } else { elapsed += Date.now()-startTime; cancelAnimationFrame(raf); }
+  });
+  $('#swLap').addEventListener('click', ()=>{
+    const t = running ? Date.now()-startTime+elapsed : elapsed;
+    laps.unshift(fmt(t));
+    $('#swLaps').innerHTML = laps.map((l,i)=>`<div class="hint">Lap ${laps.length-i}: ${l}</div>`).join('');
+  });
+  $('#swReset').addEventListener('click', ()=>{
+    running=false; elapsed=0; laps=[]; cancelAnimationFrame(raf);
+    $('#swDisplay').textContent='00:00.00'; $('#swStart').textContent='Start'; $('#swLaps').innerHTML='';
+  });
+};
+
+TOOL_RENDERERS['digital-clock'] = function(){
+  openModal(ICONS.clock+' Digital Clock', `
+    <div style="text-align:center;">
+      <div id="toolClockDisplay" style="font-family:var(--font-mono);font-size:48px;font-weight:700;color:var(--cyan);">--:--:--</div>
+      <div id="toolClockDate" class="hint" style="font-size:14px;margin-top:8px;">Loading…</div>
+    </div>
+  `);
+  tickClock();
+};
+
+/* ============================================================================================
+   LIVE API TOOLS
+============================================================================================ */
+async function safeFetchJson(url, opts){
+  try{
+    const res = await fetch(url, opts);
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    return await res.json();
+  }catch(e){ return {__error: e.message || 'Network request failed'}; }
+}
+
+TOOL_RENDERERS['ip-info'] = function(){
+  openModal(ICONS.globe+' Public IP &amp; Location', `<div id="ipInfoBody"><span class="loading-spinner"></span> Looking up your public IP…</div>`);
+  safeFetchJson('https://ipapi.co/json/').then(d=>{
+    const body = $('#ipInfoBody');
+    if(!body) return;
+    if(d.__error || d.error){
+      body.innerHTML = `<p class="error-msg">Could not reach IP lookup service (${escapeHtml(d.__error||d.reason||'unknown error')}). This can happen if the provider is rate-limiting or blocking the request.</p>`;
+      return;
+    }
+    body.innerHTML = `<table class="kv-table">
+      <tr><td>IP Address</td><td>${escapeHtml(d.ip||'—')}</td></tr>
+      <tr><td>Country</td><td>${escapeHtml(d.country_name||'—')}</td></tr>
+      <tr><td>Region</td><td>${escapeHtml(d.region||'—')}</td></tr>
+      <tr><td>City</td><td>${escapeHtml(d.city||'—')}</td></tr>
+      <tr><td>ISP / Org</td><td>${escapeHtml(d.org||'—')}</td></tr>
+      <tr><td>Timezone</td><td>${escapeHtml(d.timezone||'—')}</td></tr>
+      <tr><td>ASN</td><td>${escapeHtml(d.asn||'—')}</td></tr>
+    </table>
+    <div style="display:flex;gap:10px;margin-top:14px;">
+      <button class="btn btn-ghost btn-sm" id="ipCopy">Copy IP</button>
+      <button class="btn btn-ghost btn-sm" id="ipExport">Export</button>
+    </div>`;
+    $('#ipCopy').addEventListener('click', ()=> copyText(d.ip));
+    $('#ipExport').addEventListener('click', ()=> saveResult('IP Lookup: '+d.ip, JSON.stringify(d,null,2)));
+    logActivity('Looked up public IP information');
+    addRecentSearch('IP: '+d.ip);
+  });
+};
+
+TOOL_RENDERERS['weather'] = function(){
+  openModal(ICONS.weather+' Weather Lookup', `
+    <div class="field"><label class="field-label">City name</label><input type="text" id="wCity" placeholder="e.g. San Francisco" value="London"></div>
+    <button class="btn btn-primary btn-sm" id="wSearch">Search</button>
+    <div id="wResult" style="margin-top:16px;"></div>
+  `);
+  async function run(){
+    const city = $('#wCity').value.trim(); if(!city) return;
+    $('#wResult').innerHTML = '<span class="loading-spinner"></span> Fetching weather…';
+    const geo = await safeFetchJson('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&count=1');
+    if(geo.__error || !geo.results || !geo.results.length){
+      $('#wResult').innerHTML = '<p class="error-msg">Could not find that location.</p>'; return;
+    }
+    const loc = geo.results[0];
+    const w = await safeFetchJson(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&current_weather=true`);
+    if(w.__error || !w.current_weather){ $('#wResult').innerHTML = '<p class="error-msg">Weather service unavailable right now.</p>'; return; }
+    const c = w.current_weather;
+    $('#wResult').innerHTML = `<table class="kv-table">
+      <tr><td>Location</td><td>${escapeHtml(loc.name)}, ${escapeHtml(loc.country||'')}</td></tr>
+      <tr><td>Temperature</td><td>${c.temperature}°C</td></tr>
+      <tr><td>Wind Speed</td><td>${c.windspeed} km/h</td></tr>
+      <tr><td>Observed At</td><td>${escapeHtml(c.time)}</td></tr>
+    </table>`;
+    addRecentSearch('Weather: '+loc.name);
+    logActivity('Checked weather for '+loc.name);
+  }
+  $('#wSearch').addEventListener('click', run);
+  $('#wCity').addEventListener('keydown', e=>{ if(e.key==='Enter') run(); });
+  run();
+};
+
+TOOL_RENDERERS['dns-lookup'] = function(){
+  openModal(ICONS.dns+' DNS Lookup', `
+    <div class="field"><label class="field-label">Domain name</label><input type="text" id="dnsDomain" placeholder="example.com" value="example.com"></div>
+    <div class="chip-row">
+      ${['A','AAAA','MX','TXT','NS','CNAME'].map(t=>`<label class="chip"><input type="radio" name="dnsType" value="${t}" ${t==='A'?'checked':''}> ${t}</label>`).join('')}
+    </div>
+    <button class="btn btn-primary btn-sm" id="dnsSearch">Lookup</button>
+    <div id="dnsResult" style="margin-top:16px;"></div>
+  `);
+  async function run(){
+    const domain = $('#dnsDomain').value.trim(); if(!domain) return;
+    const type = $('input[name=dnsType]:checked').value;
+    $('#dnsResult').innerHTML = '<span class="loading-spinner"></span> Querying DNS…';
+    const d = await safeFetchJson(`https://dns.google/resolve?name=${encodeURIComponent(domain)}&type=${type}`);
+    if(d.__error){ $('#dnsResult').innerHTML = `<p class="error-msg">DNS query failed: ${escapeHtml(d.__error)}</p>`; return; }
+    if(!d.Answer || !d.Answer.length){ $('#dnsResult').innerHTML = `<p class="hint">No ${type} records found (Status: ${d.Status}).</p>`; return; }
+    $('#dnsResult').innerHTML = `<table class="kv-table">${d.Answer.map(a=> `<tr><td>${escapeHtml(a.name)}</td><td style="word-break:break-all;">${escapeHtml(String(a.data))}</td></tr>`).join('')}</table>`;
+    addRecentSearch('DNS: '+domain); logActivity('DNS lookup: '+domain+' ('+type+')');
+  }
+  $('#dnsSearch').addEventListener('click', run);
+  $$('input[name=dnsType]').forEach(r=> r.addEventListener('change', run));
+  run();
+};
+
+TOOL_RENDERERS['whois-lookup'] = function(){
+  openModal(ICONS.globe+' WHOIS / Domain Info', `
+    <div class="field"><label class="field-label">Domain name</label><input type="text" id="whoisDomain" placeholder="example.com" value="example.com"></div>
+    <button class="btn btn-primary btn-sm" id="whoisSearch">Lookup</button>
+    <div class="hint" style="margin-top:8px;">Uses the public RDAP protocol (the modern successor to WHOIS). Coverage varies by domain registry.</div>
+    <div id="whoisResult" style="margin-top:16px;"></div>
+  `);
+  async function run(){
+    const domain = $('#whoisDomain').value.trim(); if(!domain) return;
+    $('#whoisResult').innerHTML = '<span class="loading-spinner"></span> Querying registry (RDAP)…';
+    const d = await safeFetchJson('https://rdap.org/domain/'+encodeURIComponent(domain));
+    if(d.__error){ $('#whoisResult').innerHTML = `<p class="error-msg">RDAP lookup failed for this domain: ${escapeHtml(d.__error)}. Not all registries support RDAP.</p>`; return; }
+    const events = (d.events||[]).map(e=> `<tr><td>${escapeHtml(e.eventAction)}</td><td>${escapeHtml(e.eventDate)}</td></tr>`).join('');
+    $('#whoisResult').innerHTML = `<table class="kv-table">
+      <tr><td>Domain</td><td>${escapeHtml(d.ldhName||domain)}</td></tr>
+      <tr><td>Status</td><td>${escapeHtml((d.status||[]).join(', ')||'—')}</td></tr>
+      ${events}
+    </table>`;
+    addRecentSearch('WHOIS: '+domain); logActivity('WHOIS/RDAP lookup: '+domain);
+  }
+  $('#whoisSearch').addEventListener('click', run);
+  run();
+};
+
+TOOL_RENDERERS['ssl-checker'] = function(){
+  openModal(ICONS.ssl+' SSL Reachability Checker', `
+    <div class="field"><label class="field-label">Domain name</label><input type="text" id="sslDomain" placeholder="example.com" value="example.com"></div>
+    <button class="btn btn-primary btn-sm" id="sslCheck">Check</button>
+    <div class="hint" style="margin-top:8px;">Browsers cannot inspect certificate details of arbitrary third-party sites via JavaScript. This checks whether the domain accepts an HTTPS connection at all — an honest, best-effort signal, not a full certificate audit.</div>
+    <div id="sslResult" style="margin-top:16px;"></div>
+  `);
+  async function run(){
+    const domain = $('#sslDomain').value.trim(); if(!domain) return;
+    $('#sslResult').innerHTML = '<span class="loading-spinner"></span> Testing HTTPS connectivity…';
+    try{
+      await fetch('https://'+domain+'/favicon.ico', {mode:'no-cors', cache:'no-store'});
+      $('#sslResult').innerHTML = `<span class="tag ok">HTTPS reachable</span><p class="hint" style="margin-top:10px;">The browser successfully completed a TLS handshake with https://${escapeHtml(domain)}.</p>`;
+      logActivity('SSL check passed for '+domain);
+    }catch(e){
+      $('#sslResult').innerHTML = `<span class="tag danger">Unreachable</span><p class="hint" style="margin-top:10px;">Could not establish an HTTPS connection to this domain from your browser.</p>`;
+    }
+  }
+  $('#sslCheck').addEventListener('click', run);
+};
+
+TOOL_RENDERERS['tech-detector'] = function(){
+  openModal(ICONS.tech+' Website Technology Detector', `
+    <div class="field"><label class="field-label">Website URL</label><input type="text" id="techUrl" placeholder="https://example.com" value="https://example.com"></div>
+    <button class="btn btn-primary btn-sm" id="techCheck">Detect</button>
+    <div class="hint" style="margin-top:8px;">Fetches the page's public HTML through a CORS proxy and scans for common technology fingerprints. Best-effort — some sites block this.</div>
+    <div id="techResult" style="margin-top:16px;"></div>
+  `);
+  const signatures = [
+    ['WordPress', /wp-content|wp-includes/i], ['Shopify', /cdn\.shopify\.com|Shopify\.theme/i],
+    ['React', /react(-dom)?\.production|data-reactroot/i], ['Vue.js', /__vue__|vue\.runtime/i],
+    ['Next.js', /__NEXT_DATA__/i], ['Google Analytics', /gtag\(|google-analytics\.com|googletagmanager/i],
+    ['Bootstrap', /bootstrap(\.min)?\.css/i], ['jQuery', /jquery(\.min)?\.js/i],
+    ['Cloudflare', /cloudflare/i], ['Webflow', /webflow\.js|w-webflow/i],
+  ];
+  async function run(){
+    let url = $('#techUrl').value.trim(); if(!url) return;
+    if(!/^https?:\/\//i.test(url)) url = 'https://'+url;
+    $('#techResult').innerHTML = '<span class="loading-spinner"></span> Fetching page source…';
+    try{
+      const res = await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(url));
+      if(!res.ok) throw new Error('HTTP '+res.status);
+      const html = await res.text();
+      const found = signatures.filter(([,re])=> re.test(html));
+      $('#techResult').innerHTML = found.length
+        ? `<div class="chip-row">${found.map(([name])=> `<span class="tag ok">${escapeHtml(name)}</span>`).join('')}</div>`
+        : '<p class="hint">No common technology signatures detected in the page source.</p>';
+      logActivity('Tech-detected '+url);
+    }catch(e){
+      $('#techResult').innerHTML = `<p class="error-msg">Could not fetch this page (${escapeHtml(e.message)}). The site may block cross-origin fetches.</p>`;
+    }
+  }
+  $('#techCheck').addEventListener('click', run);
+};
+
+TOOL_RENDERERS['url-reputation'] = function(){
+  openModal(ICONS.bug+' URL Reputation Checker', `
+    <div class="field"><label class="field-label">URL to check</label><input type="text" id="repUrl" placeholder="https://example.com/page"></div>
+    <div class="field"><label class="field-label">Your Google Safe Browsing API key <span class="hint" style="display:inline;">(free tier, kept only in this browser)</span></label><input type="password" id="repKey" value=""></div>
+    <button class="btn btn-primary btn-sm" id="repCheck">Check URL</button>
+    <div class="hint" style="margin-top:8px;">We don't ship a shared API key — VirusTotal/Safe Browsing require a personal key and most block direct browser calls without one. Enter your own free Google Safe Browsing key to get a real result instead of a fabricated one.</div>
+    <div id="repResult" style="margin-top:16px;"></div>
+  `);
+  $('#repKey').value = store.get('sbApiKey','');
+  $('#repCheck').addEventListener('click', async ()=>{
+    const url = $('#repUrl').value.trim(); const key = $('#repKey').value.trim();
+    if(!url){ toast('Enter a URL', false); return; }
+    if(!key){ $('#repResult').innerHTML = '<p class="error-msg">A Safe Browsing API key is required to query real reputation data — enter one above.</p>'; return; }
+    store.set('sbApiKey', key);
+    $('#repResult').innerHTML = '<span class="loading-spinner"></span> Checking reputation…';
+    try{
+      const res = await fetch('https://safebrowsing.googleapis.com/v4/threatMatches:find?key='+encodeURIComponent(key), {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({client:{clientId:'sentinel-labs',clientVersion:'2.0'}, threatInfo:{threatTypes:['MALWARE','SOCIAL_ENGINEERING','UNWANTED_SOFTWARE'],platformTypes:['ANY_PLATFORM'],threatEntryTypes:['URL'],threatEntries:[{url}]}})
+      });
+      if(!res.ok) throw new Error('HTTP '+res.status);
+      const data = await res.json();
+      $('#repResult').innerHTML = (data.matches && data.matches.length)
+        ? `<span class="tag danger">Flagged</span><p class="hint" style="margin-top:10px;">${escapeHtml(data.matches.map(m=>m.threatType).join(', '))}</p>`
+        : '<span class="tag ok">No known threats found</span>';
+      logActivity('Checked URL reputation');
+    }catch(e){ $('#repResult').innerHTML = `<p class="error-msg">Lookup failed: ${escapeHtml(e.message)}</p>`; }
+  });
+};
+
+TOOL_RENDERERS['currency'] = function(){
+  openModal(ICONS.currency+' Currency Converter', `
+    <div class="grid grid-3" style="grid-template-columns:1fr 1fr 1fr;align-items:end;">
+      <div class="field"><label class="field-label">Amount</label><input type="number" id="curAmount" value="100"></div>
+      <div class="field"><label class="field-label">From</label><select id="curFrom"></select></div>
+      <div class="field"><label class="field-label">To</label><select id="curTo"></select></div>
+    </div>
+    <div class="output-box" id="curResult">Loading currencies…</div>
+  `);
+  const currencies = ['USD','EUR','GBP','JPY','AUD','CAD','CHF','CNY','INR','BRL'];
+  $('#curFrom').innerHTML = currencies.map(c=>`<option ${c==='USD'?'selected':''}>${c}</option>`).join('');
+  $('#curTo').innerHTML = currencies.map(c=>`<option ${c==='EUR'?'selected':''}>${c}</option>`).join('');
+  async function run(){
+    const amt = +$('#curAmount').value || 0;
+    const from = $('#curFrom').value, to = $('#curTo').value;
+    $('#curResult').textContent = 'Converting…';
+    const d = await safeFetchJson(`https://api.frankfurter.app/latest?amount=${amt}&from=${from}&to=${to}`);
+    if(d.__error || !d.rates){ $('#curResult').textContent = 'Currency service unavailable right now.'; return; }
+    $('#curResult').textContent = `${amt} ${from} = ${d.rates[to]} ${to}`;
+    logActivity(`Converted ${from} to ${to}`);
+  }
+  ['input','change'].forEach(ev=>{
+    $('#curAmount').addEventListener(ev, run); $('#curFrom').addEventListener(ev, run); $('#curTo').addEventListener(ev, run);
+  });
+  run();
+};
+
+TOOL_RENDERERS['maps'] = function(){
+  openModal(ICONS.map+' Location Map', `
+    <div id="mapStatus" class="hint">Requesting your approximate location…</div>
+    <div id="mapContainer" style="margin-top:12px;border-radius:12px;overflow:hidden;height:320px;background:rgba(255,255,255,.04);"></div>
+  `);
+  function render(lat, lon, label){
+    $('#mapStatus').innerHTML = label;
+    $('#mapContainer').innerHTML = `<iframe title="Map" width="100%" height="100%" style="border:0;" src="https://www.openstreetmap.org/export/embed.html?bbox=${lon-0.05}%2C${lat-0.05}%2C${lon+0.05}%2C${lat+0.05}&layer=mapnik&marker=${lat}%2C${lon}"></iframe>`;
+  }
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(
+      pos=> render(pos.coords.latitude, pos.coords.longitude, '<span class="tag ok">Location found</span>'),
+      ()=> render(51.5074,-0.1278,'<span class="tag warn">Permission denied — showing a default location</span>'),
+      {timeout:6000}
+    );
+  } else { render(51.5074,-0.1278,'<span class="tag warn">Geolocation unavailable — showing a default location</span>'); }
+};
+
+/* ============================================================================================
+   SENTINEL AI ASSISTANT (offline rule-based knowledge engine)
+============================================================================================ */
+const KB = [
+  {kw:['password','passphrase'], a:"Use a unique passphrase of 4-6 random words (or 14+ mixed characters) per account, stored in a password manager. Never reuse passwords across sites, and enable 2FA wherever available."},
+  {kw:['phishing','suspicious email','scam email'], a:"Check the sender's actual email domain, hover over links before clicking, and never enter credentials on a page reached via an unsolicited email link. When in doubt, navigate to the site directly instead of clicking."},
+  {kw:['2fa','two-factor','mfa','multi-factor'], a:"Prefer an authenticator app (TOTP) or hardware security key over SMS-based 2FA, since SMS can be intercepted via SIM-swap attacks. Enable 2FA on email, banking, and any account with password-reset access."},
+  {kw:['vpn'], a:"A VPN encrypts traffic between your device and the VPN provider, which is useful on untrusted networks like public Wi-Fi. It does not make you anonymous online and does not replace HTTPS, strong passwords, or 2FA."},
+  {kw:['encryption','encrypt'], a:"For data at rest, use full-disk encryption (BitLocker, FileVault, LUKS). For data in transit, ensure HTTPS/TLS is always used. For sensitive files, tools like age or GPG provide strong, well-audited encryption."},
+  {kw:['ransomware'], a:"Maintain offline, versioned backups (the 3-2-1 rule), keep software patched, and be cautious with email attachments and macro-enabled documents — most ransomware still arrives via phishing or unpatched software."},
+  {kw:['public wifi','open wifi'], a:"Avoid logging into sensitive accounts on open Wi-Fi. If you must, use a VPN and confirm the site uses HTTPS. Disable auto-connect to open networks on your devices."},
+  {kw:['safe coding','secure coding','sql injection','xss'], a:"Validate and parameterize all inputs (use prepared statements to prevent SQL injection), escape output to prevent XSS, never trust client-side validation alone, and keep dependencies patched."},
+  {kw:['social engineering'], a:"Social engineering exploits trust and urgency rather than software flaws. Verify unusual requests (especially ones involving money or credentials) through a separate, known-good channel before acting."},
+  {kw:['malware','virus'], a:"Keep your OS and software updated, avoid downloading executables from untrusted sources, use a reputable endpoint protection tool, and be wary of cracked software and unsolicited attachments."},
+  {kw:['breach','data breach','leaked'], a:"If a service you use is breached, change that password immediately (and anywhere it was reused), monitor for suspicious account activity, and check haveibeenpwned.com to see if your email appears in known breaches."},
+  {kw:['firewall'], a:"A firewall filters network traffic based on rules. Home routers include a basic firewall by default; for extra protection, keep your OS firewall enabled and only open ports you specifically need."},
+  {kw:['backup'], a:"Follow the 3-2-1 backup rule: 3 copies of your data, on 2 different media types, with 1 copy stored offsite or offline — offline backups are your best protection against ransomware."},
+  {kw:['zero-day','zero day'], a:"A zero-day is a vulnerability unknown to the vendor with no patch available. Reduce exposure by minimizing attack surface, using defense-in-depth, and patching quickly once fixes are released."},
+  {kw:['what is sentinel','who are you','about you'], a:"I'm Sentinel AI — an offline, browser-based cybersecurity knowledge assistant built into Sentinel Labs. I answer from a curated local knowledge base, so I work without any server connection, and nothing you type here leaves your device."},
+];
+function askAI(question){
+  const q = question.toLowerCase();
+  const hit = KB.find(item=> item.kw.some(k=> q.includes(k)));
+  if(hit) return hit.a;
+  return "I don't have a specific answer for that in my local knowledge base yet. Try asking about passwords, phishing, 2FA, VPNs, encryption, ransomware, public Wi-Fi, secure coding, social engineering, malware, data breaches, firewalls, or backups.";
+}
+function addChatMsg(text, who){
+  const win = $('#chatWindow');
+  const div = document.createElement('div');
+  div.className = 'msg '+who;
+  div.textContent = text;
+  win.appendChild(div);
+  win.scrollTop = win.scrollHeight;
+}
+function sendChat(text){
+  if(!text.trim()) return;
+  addChatMsg(text, 'user');
+  $('#chatInput').value='';
+  setTimeout(()=>{ addChatMsg(askAI(text), 'bot'); }, 380);
+  logActivity('Asked Sentinel AI a question');
+}
+$('#chatSend').addEventListener('click', ()=> sendChat($('#chatInput').value));
+$('#chatInput').addEventListener('keydown', e=>{ if(e.key==='Enter') sendChat($('#chatInput').value); });
+addChatMsg("Hello — I'm Sentinel AI, your offline cybersecurity assistant. Ask me about passwords, phishing, VPNs, encryption, or safe browsing habits.", 'bot');
+const suggestions = ['How do I create a strong password?','What is phishing?','Should I use a VPN?','How does ransomware spread?'];
+$('#chatSuggestions').innerHTML = suggestions.map(s=> `<button class="chip" data-suggest="${escapeHtml(s)}">${escapeHtml(s)}</button>`).join('');
+$$('#chatSuggestions [data-suggest]').forEach(b=> b.addEventListener('click', ()=> sendChat(b.dataset.suggest)));
+
+/* ============================================================================================
+   CYBER ACADEMY
+============================================================================================ */
+const lessons = {
+  beginner: [
+    {id:'b1', title:'What Is Cybersecurity?', body:'Cybersecurity is the practice of protecting systems, networks, and data from unauthorized access, damage, or disruption. It spans people, process, and technology — a strong password means little if it\'s written on a sticky note.'},
+    {id:'b2', title:'Understanding Passwords', body:'Weak, reused passwords are the leading cause of account takeover. Strong passwords are long, unique per site, and ideally generated and stored by a password manager rather than memorized.'},
+    {id:'b3', title:'Recognizing Phishing', body:'Phishing emails create urgency ("your account will be suspended") and mimic trusted brands. Always check the sender domain and never click links in unsolicited messages asking for credentials.'},
+    {id:'b4', title:'Safe Browsing Basics', body:'Look for HTTPS (the padlock icon), keep your browser updated, and be cautious of pop-ups and unexpected download prompts.'},
+  ],
+  intermediate: [
+    {id:'i1', title:'Multi-Factor Authentication', body:'MFA combines something you know (password) with something you have (authenticator app/key) or something you are (biometric). It dramatically reduces the impact of a stolen password.'},
+    {id:'i2', title:'Network Fundamentals for Security', body:'Understanding DNS, TLS/HTTPS, and how firewalls filter traffic helps you reason about where attacks happen and how encryption protects data in transit.'},
+    {id:'i3', title:'Social Engineering Tactics', body:'Attackers exploit trust, authority, and urgency. Pretexting, baiting, and tailgating are common tactics used to bypass technical controls entirely.'},
+    {id:'i4', title:'Secure Password Management', body:'Password managers generate and store unique credentials per site, encrypted behind one strong master password — removing the temptation to reuse passwords.'},
+  ],
+  advanced: [
+    {id:'a1', title:'Threat Modeling Fundamentals', body:'Threat modeling systematically identifies what you\'re protecting, who might attack it, and how — frameworks like STRIDE help structure this analysis for software systems.'},
+    {id:'a2', title:'Defense in Depth', body:'No single control is perfect. Layering firewalls, endpoint protection, MFA, monitoring, and staff training means a failure in one layer doesn\'t compromise the whole system.'},
+    {id:'a3', title:'Incident Response Basics', body:'A good incident response plan covers detection, containment, eradication, recovery, and lessons-learned — practiced in advance so a breach doesn\'t turn into chaos.'},
+    {id:'a4', title:'Understanding Encryption Standards', body:'AES-256 for symmetric encryption and TLS 1.3 for transport are current best practice. Understanding key management matters as much as the algorithm choice.'},
+  ]
+};
+const quizzes = {
+  beginner: {q:'Which of these makes a password strongest?', opts:['Your pet\'s name and birth year','A short common word','A long, unique, randomly generated passphrase','The same password used everywhere'], correct:2},
+  intermediate: {q:'What is the main benefit of multi-factor authentication?', opts:['It makes passwords shorter','It stops all phishing emails','It reduces impact if a password is stolen','It replaces the need for HTTPS'], correct:2},
+  advanced: {q:'What does "defense in depth" refer to?', opts:['Using one very strong firewall','Layering multiple independent security controls','Encrypting data twice','Hiring more security staff'], correct:1}
+};
+const glossary = [
+  ['Phishing','A social engineering attack that uses deceptive messages to trick users into revealing credentials or installing malware.'],
+  ['Malware','Malicious software designed to damage, disrupt, or gain unauthorized access to systems.'],
+  ['Firewall','A network security system that monitors and controls incoming/outgoing traffic based on defined rules.'],
+  ['Zero-Day','A vulnerability that is unknown to the software vendor and has no available patch.'],
+  ['Encryption','The process of converting data into a coded form to prevent unauthorized access.'],
+  ['Ransomware','Malware that encrypts a victim\'s files and demands payment for the decryption key.'],
+  ['VPN','Virtual Private Network — encrypts traffic between a device and a VPN server.'],
+  ['MFA','Multi-Factor Authentication — requiring two or more independent credentials to verify identity.'],
+  ['DDoS','Distributed Denial of Service — overwhelming a system with traffic from many sources to disrupt availability.'],
+  ['Social Engineering','Manipulating people into breaking normal security procedures.'],
+];
+const achievementDefs = [
+  {id:'first-lesson', name:'First Steps', desc:'Complete your first lesson', check: p=> p.completedLessons.length>=1},
+  {id:'beginner-done', name:'Beginner Graduate', desc:'Complete all beginner lessons', check: p=> lessons.beginner.every(l=>p.completedLessons.includes(l.id))},
+  {id:'intermediate-done', name:'Intermediate Graduate', desc:'Complete all intermediate lessons', check: p=> lessons.intermediate.every(l=>p.completedLessons.includes(l.id))},
+  {id:'advanced-done', name:'Advanced Graduate', desc:'Complete all advanced lessons', check: p=> lessons.advanced.every(l=>p.completedLessons.includes(l.id))},
+  {id:'quiz-master', name:'Quiz Master', desc:'Score points on all 3 quizzes', check: p=> Object.keys(p.quizScores||{}).length>=3},
+  {id:'course-complete', name:'Course Complete', desc:'Finish 100% of the academy', check: p=> academyProgressPercent(p)===100},
+];
+function academyProgress(){ return store.get('academy', {completedLessons:[], quizScores:{}}); }
+function saveAcademyProgress(p){ store.set('academy', p); renderAcademyStats(); }
+function academyProgressPercent(p){
+  const total = lessons.beginner.length+lessons.intermediate.length+lessons.advanced.length;
+  return Math.round((p.completedLessons.length/total)*100);
+}
+function renderAcademyStats(){
+  const p = academyProgress();
+  const pct = academyProgressPercent(p);
+  $('#academyProgressPct').textContent = pct+'%';
+  $('#academyProgressBar').style.width = pct+'%';
+  $('#academyQuizScore').textContent = Object.values(p.quizScores||{}).reduce((a,b)=>a+b,0);
+  const unlocked = achievementDefs.filter(a=>a.check(p)).length;
+  $('#academyBadgeCount').textContent = unlocked+'/'+achievementDefs.length;
+}
+function renderLessons(level){
+  const p = academyProgress();
+  const list = lessons[level];
+  return `<div class="grid grid-2">${list.map(l=> `
+    <div class="card fade-up">
+      <span class="level-pill ${level}">${level}</span>
+      <h3 style="margin-top:12px;">${escapeHtml(l.title)} ${p.completedLessons.includes(l.id)?'<span class="tag ok" style="margin-left:6px;">Done</span>':''}</h3>
+      <p style="margin-top:8px;color:var(--ink-2);font-size:13.5px;">${escapeHtml(l.body)}</p>
+      <button class="btn btn-ghost btn-sm" style="margin-top:14px;" data-complete-lesson="${l.id}">${p.completedLessons.includes(l.id)?'Mark Incomplete':'Mark Complete'}</button>
+    </div>`).join('')}</div>
+    <div class="card fade-up" style="margin-top:20px;">
+      <h3>Level Quiz — ${level}</h3>
+      <div id="quizArea-${level}" style="margin-top:14px;"></div>
+    </div>`;
+}
+function renderQuiz(level){
+  const quiz = quizzes[level];
+  const el = $('#quizArea-'+level);
+  if(!el) return;
+  el.innerHTML = `<p style="margin-bottom:14px;">${escapeHtml(quiz.q)}</p>` + quiz.opts.map((o,i)=> `<button class="quiz-option" data-quiz-opt="${i}">${escapeHtml(o)}</button>`).join('') + `<div id="quizFeedback-${level}" class="hint"></div>`;
+  $$('#quizArea-'+level+' [data-quiz-opt]').forEach(btn=> btn.addEventListener('click', ()=>{
+    const idx = +btn.dataset.quizOpt;
+    $$('#quizArea-'+level+' [data-quiz-opt]').forEach(b=> b.disabled=true);
+    if(idx===quiz.correct){
+      btn.classList.add('correct');
+      $('#quizFeedback-'+level).innerHTML = '<span class="tag ok">Correct!</span> +10 points';
+      const p = academyProgress(); p.quizScores = p.quizScores||{}; p.quizScores[level]=10; saveAcademyProgress(p);
+      checkAchievements();
+    } else {
+      btn.classList.add('incorrect');
+      $$('#quizArea-'+level+' [data-quiz-opt]')[quiz.correct].classList.add('correct');
+      $('#quizFeedback-'+level).innerHTML = '<span class="tag danger">Not quite</span> — the correct answer is highlighted.';
+    }
+  }));
+}
+function renderGlossary(filter){
+  const term = (filter||'').toLowerCase();
+  const list = glossary.filter(([t,d])=> !term || t.toLowerCase().includes(term) || d.toLowerCase().includes(term));
+  return `<div class="field" style="max-width:320px;"><input type="search" id="glossarySearch" placeholder="Search glossary…" value="${escapeHtml(filter||'')}"></div>
+    <div class="grid grid-2">${list.map(([t,d])=> `<div class="card"><h3>${escapeHtml(t)}</h3><p style="margin-top:8px;color:var(--ink-2);font-size:13.5px;">${escapeHtml(d)}</p></div>`).join('') || '<p class="hint">No matching terms.</p>'}</div>`;
+}
+function renderAchievements(){
+  const p = academyProgress();
+  return `<div class="grid grid-3">${achievementDefs.map(a=>{
+    const unlocked = a.check(p);
+    return `<div class="badge-item ${unlocked?'':'locked'}"><div class="badge-icon">${unlocked?'✓':'🔒'}</div><b style="font-size:14px;">${escapeHtml(a.name)}</b><p class="hint">${escapeHtml(a.desc)}</p></div>`;
+  }).join('')}</div>`;
+}
+function checkAchievements(){
+  const p = academyProgress();
+  const newlyUnlocked = achievementDefs.filter(a=> a.check(p) && !p.seenAchievements?.includes(a.id));
+  if(newlyUnlocked.length){
+    p.seenAchievements = [...(p.seenAchievements||[]), ...newlyUnlocked.map(a=>a.id)];
+    saveAcademyProgress(p);
+    newlyUnlocked.forEach(a=> toast('Achievement unlocked: '+a.name));
+  }
+  renderAcademyStats();
+}
+let currentAcademyView = 'beginner';
+function renderAcademyView(view){
+  currentAcademyView = view;
+  const el = $('#academyContent');
+  if(view==='glossary') el.innerHTML = renderGlossary('');
+  else if(view==='achievements') el.innerHTML = renderAchievements();
+  else { el.innerHTML = renderLessons(view); renderQuiz(view); }
+  observeFades();
+  if(view==='glossary'){
+    $('#glossarySearch').addEventListener('input', e=> { el.innerHTML = renderGlossary(e.target.value); $('#glossarySearch').focus(); });
+  }
+  $$('[data-complete-lesson]').forEach(btn=> btn.addEventListener('click', ()=>{
+    const id = btn.dataset.completeLesson;
+    const p = academyProgress();
+    if(p.completedLessons.includes(id)) p.completedLessons = p.completedLessons.filter(x=>x!==id);
+    else { p.completedLessons.push(id); logActivity('Completed a lesson in the Cyber Academy'); }
+    saveAcademyProgress(p);
+    checkAchievements();
+    renderAcademyView(view);
+  }));
+}
+$$('[data-lvl]').forEach(btn=> btn.addEventListener('click', ()=>{
+  $$('[data-lvl]').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
+  renderAcademyView(btn.dataset.lvl);
+}));
+renderAcademyView('beginner');
+renderAcademyStats();
+
+$('#viewCertBtn').addEventListener('click', ()=>{
+  const p = academyProgress();
+  const pct = academyProgressPercent(p);
+  if(pct < 100){ toast('Complete 100% of the Academy to unlock your certificate', false); return; }
+  const canvas = document.createElement('canvas'); canvas.width=1000; canvas.height=700;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#070c18'; ctx.fillRect(0,0,1000,700);
+  ctx.strokeStyle = '#3ee0e8'; ctx.lineWidth=4; ctx.strokeRect(24,24,952,652);
+  ctx.fillStyle = '#eef3fb'; ctx.textAlign='center';
+  ctx.font='bold 42px Arial'; ctx.fillText('Certificate of Completion', 500, 190);
+  ctx.font='20px Arial'; ctx.fillStyle='#7d8bab'; ctx.fillText('Sentinel Labs Cyber Academy', 500, 230);
+  ctx.font='bold 30px Arial'; ctx.fillStyle='#3ee0e8'; ctx.fillText('Awarded for completing the full curriculum', 500, 340);
+  ctx.font='16px Arial'; ctx.fillStyle='#b7c4dd'; ctx.fillText('Issued '+new Date().toLocaleDateString(), 500, 400);
+  const img = new Image();
+  img.onload = ()=>{
+    ctx.drawImage(img, 460, 440, 80, 80);
+    openModal('🎓 Your Certificate', `<img src="${canvas.toDataURL()}" style="width:100%;border-radius:10px;"><div style="display:flex;gap:10px;margin-top:14px;"><button class="btn btn-primary" id="certDownload">Download PNG</button><button class="btn btn-ghost" id="certPrint">Print</button></div>`);
+    $('#certDownload').addEventListener('click', ()=>{ const a=document.createElement('a'); a.download='sentinel-labs-certificate.png'; a.href=canvas.toDataURL(); a.click(); });
+    $('#certPrint').addEventListener('click', ()=> window.print());
+  };
+  img.src = 'logo-icon.png';
+});
+
+/* ============================================================================================
+   THREAT INTELLIGENCE
+============================================================================================ */
+const threatItems = [
+  {cat:'alert', title:'Critical RCE Patched in Widely-Used Web Framework', body:'Vendors urge immediate patching after a critical remote code execution flaw was disclosed affecting internet-facing servers.'},
+  {cat:'alert', title:'Surge in Credential-Stuffing Attacks Reported', body:'Security researchers report a rise in automated login attempts using leaked credential databases against consumer platforms.'},
+  {cat:'article', title:'Why Password Managers Are Still Your Best Defense', body:'A breakdown of why unique, generated passwords remain the single highest-leverage security habit for individuals.'},
+  {cat:'article', title:'The Rise of Passkeys', body:'Passkeys promise a phishing-resistant future for authentication — here is how they work and why adoption is accelerating.'},
+  {cat:'research', title:'Study: Most Breaches Trace Back to Reused Credentials', body:'A meta-analysis of public breach disclosures finds credential reuse remains the top root cause across industries.'},
+  {cat:'research', title:'Analyzing Ransomware Dwell Time Trends', body:'New research examines how long ransomware operators remain undetected inside networks before triggering encryption.'},
+  {cat:'alert', title:'Phishing Kits Increasingly Mimic MFA Prompts', body:'Threat actors are building phishing pages that proxy live MFA challenges in real time to bypass one-time codes.'},
+  {cat:'article', title:'A Practical Guide to Home Network Segmentation', body:'Simple steps to isolate IoT devices from your primary network using consumer-grade routers.'},
+  {cat:'research', title:'The Economics of the Ransomware-as-a-Service Model', body:'How affiliate-based ransomware operations lower the barrier to entry for cybercrime.'},
+];
+function renderThreatGrid(cat, query){
+  const bookmarks = store.get('threatBookmarks', []);
+  let list = threatItems.map((t,i)=>({...t, idx:i}));
+  if(cat && cat!=='all') list = cat==='bookmarked' ? list.filter(t=> bookmarks.includes(t.idx)) : list.filter(t=>t.cat===cat);
+  if(query) list = list.filter(t=> (t.title+t.body).toLowerCase().includes(query.toLowerCase()));
+  $('#threatGrid').innerHTML = list.length ? list.map(t=> `
+    <div class="card fade-up">
+      <span class="tag ${t.cat==='alert'?'danger':t.cat==='research'?'warn':'ok'}">${t.cat}</span>
+      <h3 style="margin-top:12px;">${escapeHtml(t.title)}</h3>
+      <p style="margin-top:8px;color:var(--ink-2);font-size:13.5px;">${escapeHtml(t.body)}</p>
+      <button class="btn btn-ghost btn-sm" style="margin-top:14px;" data-bookmark="${t.idx}">${bookmarks.includes(t.idx)?'★ Bookmarked':'☆ Bookmark'}</button>
+    </div>`).join('') : '<p class="hint">No matching items.</p>';
+  observeFades();
+  $$('#threatGrid [data-bookmark]').forEach(btn=> btn.addEventListener('click', ()=>{
+    let b = store.get('threatBookmarks', []);
+    const idx = +btn.dataset.bookmark;
+    if(b.includes(idx)) b=b.filter(x=>x!==idx); else b.push(idx);
+    store.set('threatBookmarks', b);
+    renderThreatGrid(currentThreatCat, $('#threatSearch').value);
+  }));
+}
+let currentThreatCat='all';
+$$('#threatCatTabs button').forEach(btn=> btn.addEventListener('click', ()=>{
+  $$('#threatCatTabs button').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
+  currentThreatCat = btn.dataset.tcat;
+  renderThreatGrid(currentThreatCat, $('#threatSearch').value);
+}));
+$('#threatSearch').addEventListener('input', e=> renderThreatGrid(currentThreatCat, e.target.value));
+renderThreatGrid('all','');
+
+/* ============================================================================================
+   CYBER NEWS (live fetch with curated fallback)
+============================================================================================ */
+const fallbackNews = [
+  {title:'Security teams urged to prioritize patch management', link:'#', source:'Sentinel Digest'},
+  {title:'Understanding the shift toward passwordless authentication', link:'#', source:'Sentinel Digest'},
+  {title:'Cloud misconfiguration remains a leading breach cause', link:'#', source:'Sentinel Digest'},
+];
+async function loadNews(){
+  $('#newsGrid').innerHTML = '<p class="hint"><span class="loading-spinner"></span> Loading latest headlines…</p>';
+  const feedUrl = 'https://feeds.feedburner.com/TheHackersNews';
+  const data = await safeFetchJson('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feedUrl));
+  let items;
+  if(data.__error || !data.items || !data.items.length){
+    items = fallbackNews;
+    $('#newsGrid').innerHTML = '<p class="hint" style="grid-column:1/-1;">Live feed unavailable right now — showing curated headlines instead.</p>' +
+      items.map(n=> `<div class="card fade-up"><span class="tag">${escapeHtml(n.source)}</span><h3 style="margin-top:10px;">${escapeHtml(n.title)}</h3></div>`).join('');
+  } else {
+    items = data.items.slice(0,9);
+    $('#newsGrid').innerHTML = items.map(n=> `
+      <a class="card fade-up" href="${n.link}" target="_blank" rel="noopener" style="display:block;">
+        <span class="tag">${escapeHtml(data.feed && data.feed.title || 'Cyber News')}</span>
+        <h3 style="margin-top:10px;">${escapeHtml(n.title)}</h3>
+        <p class="hint" style="margin-top:8px;">${escapeHtml(new Date(n.pubDate).toLocaleDateString())}</p>
+      </a>`).join('');
+  }
+  observeFades();
+}
+loadNews();
+$('#refreshNews').addEventListener('click', loadNews);
+
+/* ============================================================================================
+   CONTACT FORM
+============================================================================================ */
+$('#contactForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const fields = [
+    ['cName', v=> v.trim().length>=2, 'Please enter your name.'],
+    ['cEmail', v=> /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), 'Please enter a valid email address.'],
+    ['cSubject', v=> v.trim().length>=3, 'Please enter a subject.'],
+    ['cMessage', v=> v.trim().length>=10, 'Message should be at least 10 characters.'],
+  ];
+  let valid = true;
+  fields.forEach(([id,test,msg])=>{
+    const val = $('#'+id).value;
+    const ok = test(val);
+    $('#err-'+id).textContent = ok? '' : msg;
+    if(!ok) valid=false;
+  });
+  if(!valid) return;
+  const name=$('#cName').value, email=$('#cEmail').value, subject=$('#cSubject').value, message=$('#cMessage').value;
+  const body = encodeURIComponent(`From: ${name} (${email})\\n\\n${message}`);
+  const mailto = `mailto:contact@sentinellabs.dev?subject=${encodeURIComponent(subject)}&body=${body}`;
+  $('#contactSuccess').style.display='block';
+  logActivity('Prepared a contact message');
+  setTimeout(()=>{ window.location.href = mailto; }, 700);
+});
+
+/* ============================================================================================
+   FAQ
+============================================================================================ */
+const faqs = [
+  ['Does Sentinel Labs store any of my data?', 'No. Everything runs in your browser. Tool inputs stay in memory or Local Storage on your device and are never sent to a Sentinel Labs server — because there isn\'t one.'],
+  ['Why do some intelligence tools need my own API key?', 'Services like Safe Browsing require a personal key to prevent abuse. We\'d rather ask for your key than fake a result with a shared or fabricated one.'],
+  ['Is any of this offensive security tooling?', 'No. Sentinel Labs strictly avoids password crackers, malware builders, or intrusion tools — every utility here is defensive or educational.'],
+  ['Can I use this offline?', 'Most client-side tools (hashing, encoding, generators, calculator, notes) work fully offline. Live intelligence tools require a network connection.'],
+];
+$('#faqGrid').innerHTML = faqs.map(([q,a])=> `<div class="card"><h3 style="font-size:15px;">${escapeHtml(q)}</h3><p style="margin-top:8px;color:var(--ink-2);font-size:13.5px;">${escapeHtml(a)}</p></div>`).join('');
+
+/* ============================================================================================
+   COPYRIGHT YEAR
+============================================================================================ */
+$('#copyrightLine').textContent = '© '+new Date().getFullYear()+' Sentinel Labs. All rights reserved.';
+
+observeFades();
+})();
+
+/* ============================================================================================
+   MINIMAL QR CODE ENCODER (public-domain, adapted from kazuhikoarase/qrcode-generator)
+============================================================================================ */
+var qrcode = (function(){
+  var QRMode={MODE_8BIT_BYTE:4}, QRErrorCorrectLevel={L:1,M:0,Q:3,H:2}, QRMaskPattern={PATTERN000:0};
+  var QRUtil = {
+    PATTERN_POSITION_TABLE:[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],
+    G15:(1<<10)|(1<<8)|(1<<5)|(1<<4)|(1<<2)|(1<<1)|(1<<0), G18:(1<<12)|(1<<11)|(1<<10)|(1<<9)|(1<<8)|(1<<5)|(1<<2)|(1<<0), G15_MASK:(1<<14)|(1<<12)|(1<<10)|(1<<4)|(1<<1),
+    getBCHDigit:function(data){var digit=0; while(data!=0){digit++; data>>>=1;} return digit;},
+    getBCHTypeInfo:function(data){var d=data<<10; while(QRUtil.getBCHDigit(d)-QRUtil.getBCHDigit(QRUtil.G15)>=0){d^=(QRUtil.G15<<(QRUtil.getBCHDigit(d)-QRUtil.getBCHDigit(QRUtil.G15)));} return ((data<<10)|d)^QRUtil.G15_MASK;},
+    getBCHTypeNumber:function(data){var d=data<<12; while(QRUtil.getBCHDigit(d)-QRUtil.getBCHDigit(QRUtil.G18)>=0){d^=(QRUtil.G18<<(QRUtil.getBCHDigit(d)-QRUtil.getBCHDigit(QRUtil.G18)));} return (data<<12)|d;},
+    getPatternPosition:function(typeNumber){return QRUtil.PATTERN_POSITION_TABLE[typeNumber-1];},
+    getMask:function(maskPattern,i,j){switch(maskPattern){case 0:return (i+j)%2==0; case 1:return i%2==0; case 2:return j%3==0; case 3:return (i+j)%3==0; case 4:return (Math.floor(i/2)+Math.floor(j/3))%2==0; case 5:return (i*j)%2+(i*j)%3==0; case 6:return ((i*j)%2+(i*j)%3)%2==0; case 7:return ((i*j)%3+(i+j)%2)%2==0; default: throw new Error('bad maskPattern:'+maskPattern);}},
+    getErrorCorrectPolynomial:function(errorCorrectLength){var a=new QRPolynomial([1],0); for(var i=0;i<errorCorrectLength;i++){a=a.multiply(new QRPolynomial([1,QRMath.gexp(i)],0));} return a;},
+    getLengthInBits:function(mode,type){if(type>=1&&type<10){return 8;} else if(type<27){return 16;} else if(type<41){return 16;} else {throw new Error('type:'+type);}},
+    getLostPoint:function(qrCode){var moduleCount=qrCode.getModuleCount(); var lostPoint=0; for(var row=0;row<moduleCount;row++){for(var col=0;col<moduleCount;col++){var sameCount=0; var dark=qrCode.isDark(row,col); for(var r=-1;r<=1;r++){if(row+r<0||moduleCount<=row+r)continue; for(var c=-1;c<=1;c++){if(col+c<0||moduleCount<=col+c)continue; if(r==0&&c==0)continue; if(dark==qrCode.isDark(row+r,col+c)){sameCount++;}}} if(sameCount>5){lostPoint+=(3+sameCount-5);}}} return lostPoint;}
+  };
+  var QRMath={EXP_TABLE:new Array(256),LOG_TABLE:new Array(256)};
+  for(var i=0;i<8;i++) QRMath.EXP_TABLE[i]=1<<i;
+  for(var i=8;i<256;i++) QRMath.EXP_TABLE[i]=QRMath.EXP_TABLE[i-4]^QRMath.EXP_TABLE[i-5]^QRMath.EXP_TABLE[i-6]^QRMath.EXP_TABLE[i-8];
+  for(var i=0;i<255;i++) QRMath.LOG_TABLE[QRMath.EXP_TABLE[i]]=i;
+  QRMath.glog=function(n){if(n<1)throw new Error('glog('+n+')'); return QRMath.LOG_TABLE[n];};
+  QRMath.gexp=function(n){while(n<0)n+=255; while(n>=256)n-=255; return QRMath.EXP_TABLE[n];};
+  function QRPolynomial(num,shift){if(num.length==undefined)throw new Error(num.length+'/'+shift); var offset=0; while(offset<num.length&&num[offset]==0)offset++; this.num=new Array(num.length-offset+shift); for(var i=0;i<num.length-offset;i++)this.num[i]=num[i+offset];}
+  QRPolynomial.prototype={get:function(index){return this.num[index];},getLength:function(){return this.num.length;},multiply:function(e){var num=new Array(this.getLength()+e.getLength()-1); for(var i=0;i<this.getLength();i++){for(var j=0;j<e.getLength();j++){num[i+j]^=QRMath.gexp(QRMath.glog(this.get(i))+QRMath.glog(e.get(j)));}} return new QRPolynomial(num,0);},mod:function(e){if(this.getLength()-e.getLength()<0)return this; var ratio=QRMath.glog(this.get(0))-QRMath.glog(e.get(0)); var num=new Array(this.getLength()); for(var i=0;i<this.getLength();i++)num[i]=this.get(i); for(var i=0;i<e.getLength();i++){num[i]^=QRMath.gexp(QRMath.glog(e.get(i))+ratio);} return new QRPolynomial(num,0).mod(e);}};
+  function QR8bitByte(data){this.mode=QRMode.MODE_8BIT_BYTE; this.data=data; this.parsedData=[]; for(var i=0,l=this.data.length;i<l;i++){var byteArray=[]; var code=this.data.charCodeAt(i); if(code>0x10000){byteArray[0]=0xF0|((code&0x1C0000)>>>18);byteArray[1]=0x80|((code&0x3F000)>>>12);byteArray[2]=0x80|((code&0xFC0)>>>6);byteArray[3]=0x80|(code&0x3F);} else if(code>0x800){byteArray[0]=0xE0|((code&0xF000)>>>12);byteArray[1]=0x80|((code&0xFC0)>>>6);byteArray[2]=0x80|(code&0x3F);} else if(code>0x80){byteArray[0]=0xC0|((code&0x7C0)>>>6);byteArray[1]=0x80|(code&0x3F);} else {byteArray[0]=code;} this.parsedData.push(byteArray);} this.parsedData=Array.prototype.concat.apply([],this.parsedData);}
+  QR8bitByte.prototype={getLength:function(){return this.parsedData.length;},write:function(buffer){for(var i=0;i<this.parsedData.length;i++){buffer.put(this.parsedData[i],8);}}};
+  function QRBitBuffer(){this.buffer=[]; this.length=0;}
+  QRBitBuffer.prototype={get:function(index){var bufIndex=Math.floor(index/8); return ((this.buffer[bufIndex]>>>(7-index%8))&1)==1;},put:function(num,length){for(var i=0;i<length;i++){this.putBit(((num>>>(length-i-1))&1)==1);}},getLengthInBits:function(){return this.length;},putBit:function(bit){var bufIndex=Math.floor(this.length/8); if(this.buffer.length<=bufIndex){this.buffer.push(0);} if(bit){this.buffer[bufIndex]|=(0x80>>>(this.length%8));} this.length++;}};
+  var QRRSBlock={RS_BLOCK_TABLE:[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12]],getRSBlocks:function(typeNumber,errorCorrectLevel){var rsBlock=QRRSBlock.getRsBlockTable(typeNumber,errorCorrectLevel); if(rsBlock==undefined){throw new Error('bad rs block @ typeNumber:'+typeNumber+'/errorCorrectLevel:'+errorCorrectLevel);} var length=rsBlock.length/3; var list=[]; for(var i=0;i<length;i++){var count=rsBlock[i*3+0]; var totalCount=rsBlock[i*3+1]; var dataCount=rsBlock[i*3+2]; for(var j=0;j<count;j++){list.push(new QRRSBlockItem(totalCount,dataCount));}} return list;},getRsBlockTable:function(typeNumber,errorCorrectLevel){switch(errorCorrectLevel){case QRErrorCorrectLevel.L:return QRRSBlock.RS_BLOCK_TABLE[(typeNumber-1)*4+0]; case QRErrorCorrectLevel.M:return QRRSBlock.RS_BLOCK_TABLE[(typeNumber-1)*4+1]; case QRErrorCorrectLevel.Q:return QRRSBlock.RS_BLOCK_TABLE[(typeNumber-1)*4+2]; case QRErrorCorrectLevel.H:return QRRSBlock.RS_BLOCK_TABLE[(typeNumber-1)*4+3]; default:return undefined;}}};
+  function QRRSBlockItem(totalCount,dataCount){this.totalCount=totalCount; this.dataCount=dataCount;}
+  function QRCodeModel(typeNumber,errorCorrectLevel){this.typeNumber=typeNumber; this.errorCorrectLevel=errorCorrectLevel; this.modules=null; this.moduleCount=0; this.dataCache=null; this.dataList=[];}
+  QRCodeModel.PAD0=0xEC; QRCodeModel.PAD1=0x11;
+  QRCodeModel.prototype={addData:function(data){var newData=new QR8bitByte(data); this.dataList.push(newData); this.dataCache=null;},isDark:function(row,col){if(row<0||this.moduleCount<=row||col<0||this.moduleCount<=col){throw new Error(row+','+col);} return this.modules[row][col];},getModuleCount:function(){return this.moduleCount;},make:function(){this.makeImpl(false,this.getBestMaskPattern());},makeImpl:function(test,maskPattern){this.moduleCount=this.typeNumber*4+17; this.modules=new Array(this.moduleCount); for(var row=0;row<this.moduleCount;row++){this.modules[row]=new Array(this.moduleCount); for(var col=0;col<this.moduleCount;col++){this.modules[row][col]=null;}} this.setupPositionProbePattern(0,0); this.setupPositionProbePattern(this.moduleCount-7,0); this.setupPositionProbePattern(0,this.moduleCount-7); this.setupPositionAdjustPattern(); this.setupTimingPattern(); this.setupTypeInfo(test,maskPattern); if(this.typeNumber>=7){this.setupTypeNumber(test);} if(this.dataCache==null){this.dataCache=QRCodeModel.createData(this.typeNumber,this.errorCorrectLevel,this.dataList);} this.mapData(this.dataCache,maskPattern);},setupPositionProbePattern:function(row,col){for(var r=-1;r<=7;r++){if(row+r<=-1||this.moduleCount<=row+r)continue; for(var c=-1;c<=7;c++){if(col+c<=-1||this.moduleCount<=col+c)continue; if((0<=r&&r<=6&&(c==0||c==6))||(0<=c&&c<=6&&(r==0||r==6))||(2<=r&&r<=4&&2<=c&&c<=4)){this.modules[row+r][col+c]=true;} else {this.modules[row+r][col+c]=false;}}}},getBestMaskPattern:function(){var minLostPoint=0; var pattern=0; for(var i=0;i<8;i++){this.makeImpl(true,i); var lostPoint=QRUtil.getLostPoint(this); if(i==0||minLostPoint>lostPoint){minLostPoint=lostPoint; pattern=i;}} return pattern;},setupTimingPattern:function(){for(var r=8;r<this.moduleCount-8;r++){if(this.modules[r][6]!=null)continue; this.modules[r][6]=(r%2==0);} for(var c=8;c<this.moduleCount-8;c++){if(this.modules[6][c]!=null)continue; this.modules[6][c]=(c%2==0);}},setupPositionAdjustPattern:function(){var pos=QRUtil.getPatternPosition(this.typeNumber); for(var i=0;i<pos.length;i++){for(var j=0;j<pos.length;j++){var row=pos[i]; var col=pos[j]; if(this.modules[row][col]!=null)continue; for(var r=-2;r<=2;r++){for(var c=-2;c<=2;c++){if(r==-2||r==2||c==-2||c==2||(r==0&&c==0)){this.modules[row+r][col+c]=true;} else {this.modules[row+r][col+c]=false;}}}}}},setupTypeNumber:function(test){var bits=QRUtil.getBCHTypeNumber(this.typeNumber); for(var i=0;i<18;i++){var mod=(!test&&((bits>>i)&1)==1); this.modules[Math.floor(i/3)][i%3+this.moduleCount-8-3]=mod;} for(var i=0;i<18;i++){var mod=(!test&&((bits>>i)&1)==1); this.modules[i%3+this.moduleCount-8-3][Math.floor(i/3)]=mod;}},setupTypeInfo:function(test,maskPattern){var data=(this.errorCorrectLevel<<3)|maskPattern; var bits=QRUtil.getBCHTypeInfo(data); for(var i=0;i<15;i++){var mod=(!test&&((bits>>i)&1)==1); if(i<6){this.modules[i][8]=mod;} else if(i<8){this.modules[i+1][8]=mod;} else {this.modules[this.moduleCount-15+i][8]=mod;}} for(var i=0;i<15;i++){var mod=(!test&&((bits>>i)&1)==1); if(i<8){this.modules[8][this.moduleCount-i-1]=mod;} else if(i<9){this.modules[8][15-i-1+1]=mod;} else {this.modules[8][15-i-1]=mod;}} this.modules[this.moduleCount-8][8]=(!test);},mapData:function(data,maskPattern){var inc=-1; var row=this.moduleCount-1; var bitIndex=7; var byteIndex=0; for(var col=this.moduleCount-1;col>0;col-=2){if(col==6)col--; while(true){for(var c=0;c<2;c++){if(this.modules[row][col-c]==null){var dark=false; if(byteIndex<data.length){dark=(((data[byteIndex]>>>bitIndex)&1)==1);} var mask=QRUtil.getMask(maskPattern,row,col-c); if(mask){dark=!dark;} this.modules[row][col-c]=dark; bitIndex--; if(bitIndex==-1){byteIndex++; bitIndex=7;}}} row+=inc; if(row<0||this.moduleCount<=row){row-=inc; inc=-inc; break;}}}}};
+  QRCodeModel.PAD0=0xEC; QRCodeModel.PAD1=0x11;
+  QRCodeModel.createData=function(typeNumber,errorCorrectLevel,dataList){var rsBlocks=QRRSBlock.getRSBlocks(typeNumber,errorCorrectLevel); var buffer=new QRBitBuffer(); for(var i=0;i<dataList.length;i++){var data=dataList[i]; buffer.put(data.mode,4); buffer.put(data.getLength(),QRUtil.getLengthInBits(data.mode,typeNumber)); data.write(buffer);} var totalDataCount=0; for(var i=0;i<rsBlocks.length;i++){totalDataCount+=rsBlocks[i].dataCount;} if(buffer.getLengthInBits()>totalDataCount*8){throw new Error('code length overflow.');} if(buffer.getLengthInBits()+4<=totalDataCount*8){buffer.put(0,4);} while(buffer.getLengthInBits()%8!=0){buffer.putBit(false);} while(true){if(buffer.getLengthInBits()>=totalDataCount*8)break; buffer.put(QRCodeModel.PAD0,8); if(buffer.getLengthInBits()>=totalDataCount*8)break; buffer.put(QRCodeModel.PAD1,8);} return QRCodeModel.createBytes(buffer,rsBlocks);};
+  QRCodeModel.createBytes=function(buffer,rsBlocks){var offset=0; var maxDcCount=0; var maxEcCount=0; var dcdata=new Array(rsBlocks.length); var ecdata=new Array(rsBlocks.length); for(var r=0;r<rsBlocks.length;r++){var dcCount=rsBlocks[r].dataCount; var ecCount=rsBlocks[r].totalCount-dcCount; maxDcCount=Math.max(maxDcCount,dcCount); maxEcCount=Math.max(maxEcCount,ecCount); dcdata[r]=new Array(dcCount); for(var i=0;i<dcdata[r].length;i++){dcdata[r][i]=0xff&buffer.buffer[i+offset];} offset+=dcCount; var rsPoly=QRUtil.getErrorCorrectPolynomial(ecCount); var rawPoly=new QRPolynomial(dcdata[r],rsPoly.getLength()-1); var modPoly=rawPoly.mod(rsPoly); ecdata[r]=new Array(rsPoly.getLength()-1); for(var i=0;i<ecdata[r].length;i++){var modIndex=i+modPoly.getLength()-ecdata[r].length; ecdata[r][i]=(modIndex>=0)?modPoly.get(modIndex):0;}} var totalCodeCount=0; for(var i=0;i<rsBlocks.length;i++){totalCodeCount+=rsBlocks[i].totalCount;} var data=new Array(totalCodeCount); var index=0; for(var i=0;i<maxDcCount;i++){for(var r=0;r<rsBlocks.length;r++){if(i<dcdata[r].length){data[index++]=dcdata[r][i];}}} for(var i=0;i<maxEcCount;i++){for(var r=0;r<rsBlocks.length;r++){if(i<ecdata[r].length){data[index++]=ecdata[r][i];}}} return data;};
+  return function(typeNumber, errorCorrectLevel){
+    var mode = {L:QRErrorCorrectLevel.L, M:QRErrorCorrectLevel.M, Q:QRErrorCorrectLevel.Q, H:QRErrorCorrectLevel.H}[errorCorrectLevel] ?? QRErrorCorrectLevel.M;
+    var tn = typeNumber || 4;
+    var model;
+    var buildWithAutoVersion = function(data){
+      for(var t=1;t<=20;t++){
+        try{ var m = new QRCodeModel(t, mode); m.addData(data); m.make(); return m; }catch(e){ continue; }
+      }
+      throw new Error('data too long for QR code');
+    };
+    return {
+      _data:'',
+      addData:function(data){ this._data = data; },
+      make:function(){ model = buildWithAutoVersion(this._data); },
+      getModuleCount:function(){ return model.getModuleCount(); },
+      isDark:function(r,c){ return model.isDark(r,c); }
+    };
+  };
+})();
+</script>
+</body>
+</html>
